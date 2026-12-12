@@ -58,7 +58,7 @@ export const aboutContent = {
     eyebrow: 'Arthur Baduyen · Senior Product Designer',
     title: 'I design products and lead the AI teams that build them.',
     intro:
-      'Most recently I took Switchboard, Chromedia’s service desk, from first commit to production in about ten weeks, owning the product decisions, the process and every release. Before that, I turned complex workflows into clear interfaces for healthcare, internal tools and operations platforms.',
+      'Most recently I led Switchboard, Chromedia’s service desk, owning the product decisions, the process and every release. Before that, I turned complex workflows into clear interfaces for healthcare, internal tools and operations platforms.',
     proof: [
       { label: 'from first commit to production', value: '10 weeks' },
       { label: 'CATS releases, July to December', value: '43' },

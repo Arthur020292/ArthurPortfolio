@@ -86,19 +86,14 @@ function createSeoKeywords(project) {
 }
 
 function createCaseStudySections(project) {
+  // Challenge repeats Problem, and Approach and Selected Work repeat Responsibilities.
   const defaultSections = [
-    {
-      body: project.challenge,
-      title: 'Challenge',
-    },
-    {
-      body: project.approach,
-      title: 'Approach',
-    },
-    {
-      items: project.selectedWork,
-      title: 'Selected Work',
-    },
+    ...(project.responsibilities?.length
+      ? []
+      : [
+          { body: project.approach, title: 'Approach' },
+          { items: project.selectedWork, title: 'Selected Work' },
+        ]),
     {
       body: project.outcome,
       title: 'Outcome',
@@ -120,6 +115,12 @@ function createCaseStudySections(project) {
       title: 'Outcome & Impact',
     };
   });
+
+  const hasOutcomeSection = mergedSections.some((section) => section.title.startsWith('Outcome'));
+
+  if (project.outcome && !hasOutcomeSection) {
+    mergedSections.push({ body: project.outcome, title: 'Outcome' });
+  }
 
   if (!hasProblemSection) {
     mergedSections.unshift({

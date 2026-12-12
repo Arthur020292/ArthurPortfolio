@@ -95,8 +95,7 @@ function ProjectCard({ featured = false, project }) {
       }`}
     >
       <Link className="group block" to={getProjectPath(project.slug)}>
-        {/* Featured work stays framed by crop marks, like a selected layer; the rest on hover. */}
-        <div className={featured ? 'crop-frame crop-frame-on' : 'crop-frame'}>
+        <div className="crop-frame">
           <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]">
             <SafeImage
               alt=""

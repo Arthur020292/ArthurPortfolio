@@ -10,7 +10,7 @@ export const baseProjects = [
     cardImage: '/assets/work/cards/switchboard.jpg',
     cardAlt: 'Switchboard ticket board preview',
     cardSummary:
-      'Internal service desk taken from first commit to production in about ten weeks, built by a team of AI agents I directed.',
+      'Internal service desk for HR, client and technical requests, built by a team of AI agents I directed.',
     overview:
       'Switchboard is Chromedia’s internal service desk. It handles HR requests, client concerns, technical issues, incidents and policy reports for staff and invited client contacts. It is a configurable platform rather than a fixed set of forms: admins build their own request types, forms, pipelines, approvals and priorities without a developer. I led its design and delivery from first commit to production, directing a team of AI coding agents while owning the product decisions, quality sign-off and releases.',
     problem:
@@ -21,7 +21,7 @@ export const baseProjects = [
     duration: 'About 10 weeks to production',
     focus: 'Product decisions, AI engineering team, quality sign-off, releases',
     stats: [
-      { value: '~2,600', label: 'commits in about 10 weeks' },
+      { value: '~2,600', label: 'commits' },
       { value: '~660', label: 'merge requests' },
       { value: '~530', label: 'tickets' },
       { value: '~7,600', label: 'backend tests' },
@@ -39,7 +39,7 @@ export const baseProjects = [
     ],
     responsibilities: [
       'Owned the product end to end: turned the stakeholders’ requirements document into a build order and settled scope and design decisions, from the access model and confidential reports to ticket types, paging, escalation and service-level rules.',
-      'Designed and ran an AI-assisted engineering team: one AI project manager and several AI developers working in parallel, with plans approved before code and an independent review on every change.',
+      'Designed and ran the AI engineering team and the process it works in.',
       'Acted as the quality gate: previewed and signed off every user-visible change, gave UI and UX feedback screen by screen, and approved mockups before major UI work started.',
       'Managed releases: batched changes, kept the main branch green, and promoted staging to production through CI with full test suites and security checks.',
       'Worked with the infrastructure team on deployment and set the security requirements.',
@@ -94,7 +94,6 @@ export const baseProjects = [
       {
         title: 'Impact',
         items: [
-          'Went from first commit to production in about ten weeks.',
           'HR and operations admins can add and change request types without waiting on a developer.',
           'Every release passed the full backend, end-to-end and security checks before it shipped.',
         ],
@@ -115,7 +114,7 @@ export const baseProjects = [
       'GitLab CI/CD',
     ],
     outcome:
-      'Switchboard went live in production in December 2026, about ten weeks after the first commit, and keeps growing release by release.',
+      'Switchboard went live in December 2026 and keeps growing release by release.',
     gallery: [
       {
         src: '/assets/work/switchboard/switchboard-board.jpg',
@@ -186,7 +185,7 @@ export const baseProjects = [
     responsibilities: [
       'Own the product scope: decide what is in and out, and record each decision so it holds.',
       'Direct a team of AI developers working in parallel: brief each one and make sure every change is claimed, handed off and tested.',
-      'Design the team’s process and enforce it in tooling, so it holds without anyone having to remember it.',
+      'Design the team’s process and build it into the tooling.',
       'Manage releases: merge to main, promote to staging, gate production behind QA, and cut the changelog for each release.',
       'Test changes myself before they reach QA.',
       'Check every incoming ticket against the actual code, because tickets often describe behaviour the code does not have.',
@@ -246,7 +245,7 @@ export const baseProjects = [
       {
         title: 'Impact',
         items: [
-          'The team’s process holds because the tooling enforces it, not because people remember it.',
+          'The process holds as more AI developers join the work.',
           'Guardrail tests catch whole classes of problems, including issues nobody had reported yet.',
           'Permissions fail closed, so a missed case keeps data hidden instead of exposing it.',
         ],
@@ -263,7 +262,7 @@ export const baseProjects = [
       'GitLab CI/CD',
     ],
     outcome:
-      'CATS keeps shipping steady releases through a flow with QA in front of production, built by AI developers working inside rules the tooling enforces.',
+      'CATS keeps shipping steady releases, with QA in front of production.',
     gallery: [
       {
         src: '/assets/work/cats/cats-dashboard.jpg',
@@ -323,7 +322,7 @@ export const baseProjects = [
       'Aligned stakeholder input with the site structure, service clarity, and conversion goals.',
       'Organized the information architecture around the questions prospective clients needed answered first.',
       'Designed responsive service, resource, and contact experiences that supported trust and lead generation.',
-      'Collaborated on analytics and CRM integrations to support tracking and follow-up.',
+      'Connected Salesforce and the website through Zapier, and set up Google Analytics, Facebook Pixel, and Pardot tracking.',
     ],
     outcome:
       'The site became easier to scan and trust, which helped prospective clients understand the service offering faster and gave the team clearer insight into conversion behavior.',
@@ -395,7 +394,7 @@ export const baseProjects = [
     responsibilities: [
       'Aligned stakeholder input with contract-risk messaging and enterprise buyer needs.',
       'Structured the site and workflow around a clear problem, solution, proof, and action sequence.',
-      'Designed responsive marketing pages and the AI-assisted workflow screens.',
+      'Designed responsive marketing pages, mobile states, and the AI batch-processing and deal-management screens.',
       'Connected the marketing site to the deal-processing experience so buyers could move forward without losing context.',
     ],
     outcome:
@@ -470,7 +469,7 @@ export const baseProjects = [
       'Synthesized product and stakeholder input to align the agency story with client expectations.',
       'Structured the site and visual system around service clarity, credibility, and approachability.',
       'Designed responsive layouts that could carry technical messaging without feeling heavy.',
-      'Collaborated on supporting motion and interface assets to strengthen the overall presentation.',
+      'Collaborated on vectors, interface assets, and motion design in After Effects and Lottie.',
     ],
     outcome:
       'The agency could present technical services in a way that felt more credible, easier to scan, and more memorable for prospects.',
@@ -547,7 +546,7 @@ export const baseProjects = [
       'Helped connect the customer-facing site with the team’s day-to-day workflow.',
     ],
     outcome:
-      'The team got a more dependable platform for running orders, menus, customers, restaurants, and invoices, while the public site communicated the service with clearer positioning and stronger continuity.',
+      'The team got a more dependable platform for daily operations, and the public site told the service story with clearer positioning.',
     builderSignal:
       'Designed and implemented frontend-ready workflows across the website and ops platform so the public story and internal tools stayed aligned.',
     productThinking:
@@ -646,9 +645,7 @@ export const baseProjects = [
         title: 'Impact',
         items: [
           'Gave recruiters and admins one place to review candidate data, skill evidence, and sharing activity.',
-          'Surfaced candidate health and sharing status through dashboards, filters, and audit-friendly views.',
           'Made the skill-assessment experience easier to resume after interruptions or context switches.',
-          'Kept client access limited and revocable without exposing the full internal platform.',
         ],
       },
     ],
@@ -666,7 +663,7 @@ export const baseProjects = [
       'Prisma',
     ],
     outcome:
-      'The team gained a structured talent workflow with better admin visibility, easier candidate submission, and secure client sharing through expiring links that supported day-to-day recruiting operations.',
+      'Day-to-day recruiting now runs on one structured talent workflow.',
     builderSignal:
       'Designed tokenized external flows and admin patterns with deep links, resilient states, and implementation realities in mind.',
     productThinking:
@@ -732,9 +729,9 @@ export const baseProjects = [
     ],
     responsibilities: [
       'Mapped workflow input to how warehouse teams actually scan and move through tasks.',
-      'Mapped barcode-driven actions into mobile-first flows that could work directly in the field.',
+      'Mapped scanning of boxes, containers, and locations into mobile-first Android flows that work directly in the field.',
       'Tested lo-fi and hi-fi concepts for the highest-friction inventory actions.',
-      'Refined readability and accessibility for bright warehouse environments and fast-paced use.',
+      'Refined readability for bright warehouse environments and fast-paced use, with larger type and stronger navigation cues.',
     ],
     outcome:
       'Workers could complete barcode-driven tasks directly in the field with less friction and faster execution.',
@@ -841,7 +838,7 @@ export const baseProjects = [
     cardImage: '/assets/work/cards/zip.jpg',
     cardAlt: 'ZIP healthcare platform preview',
     cardSummary:
-      'Healthcare operations platform I designed and built with AI agents, replacing a legacy platform in about three months.',
+      'Healthcare operations platform for employers, members and care teams, replacing a legacy system.',
     overview:
       'ZIP is a healthcare operations platform that connects employers, members, care teams, providers and pharmacies in one system, so companies pay for the care their people actually use. It replaced the platform layer of an older system with two apps on one shared backend: an internal operations app for admins, advocates and adjudicators, and a mobile-first app for members and partners.',
     problem:
@@ -852,7 +849,7 @@ export const baseProjects = [
     duration: 'About 3 months',
     focus: 'Product design, engineering rules for AI agents, privacy guardrails, design system',
     stats: [
-      { value: '~600', label: 'commits in about 3 months' },
+      { value: '~600', label: 'commits' },
       { value: '~170', label: 'merge requests' },
       { value: '193', label: 'test files' },
       { value: '10', label: 'CI checks every merge must pass' },
@@ -887,7 +884,7 @@ export const baseProjects = [
       },
       {
         title: 'Building with AI on Health Data',
-        body: 'I designed ZIP and built it with AI agents. Speed was never the problem. The risk was an agent doing something that looks reasonable but mishandles health data.\n\nSo before most features existed, I wrote an engineering constitution: the rules every change had to follow, in order of priority, with security and privacy first. Every AI session worked from it, and any exception had to be written down and approved.',
+        body: 'With AI agents, speed was never the problem. The risk was an agent doing something that looks reasonable but mishandles health data.\n\nSo before most features existed, I wrote an engineering constitution: the rules every change had to follow, in order of priority, with security and privacy first. Every AI session worked from it, and any exception had to be written down and approved.',
       },
       {
         title: 'Rules the Agents Worked Inside',
@@ -915,9 +912,8 @@ export const baseProjects = [
       {
         title: 'Impact',
         items: [
-          'Rebuilt the platform layer of the legacy system, including company and member administration, partners, the care catalog, plans, analytics and audit logs.',
+          'Rebuilt company and member administration, partners, the care catalog, plans, analytics and audit logs.',
           'Privacy requirements shipped as part of the product from the start, not as a later fix.',
-          'Every change passed the same gates: lint, types, tests, privacy and accessibility guardrails, and documentation checks.',
         ],
       },
     ],
@@ -942,7 +938,7 @@ export const baseProjects = [
       'Vitest',
     ],
     outcome:
-      'In about three months ZIP replaced most of the legacy platform layer with two clear apps and one governed backend, built with AI agents under rules that treated privacy and design consistency as requirements, not review comments.',
+      'ZIP now covers most of the legacy platform layer with two clear apps and one governed backend.',
     builderSignal:
       'Designed the product and built it with AI agents, writing the engineering rules, guardrails and design system they worked inside.',
     productThinking:
@@ -1013,7 +1009,7 @@ export const baseProjects = [
       'Built employee management, rate cards, and reporting tools for admins.',
     ],
     responsibilities: [
-      'Synthesized stakeholder and user input to align payroll, reimbursements, leave, invoicing, and time-tracking workflows with business rules and team needs.',
+      'Synthesized stakeholder and user input to align each workflow with business rules and team needs.',
       'Led the overall product design from discovery to delivery.',
       'Conducted stakeholder and user interviews to gather requirements and validate workflows.',
       'Designed the full product UI, UX, and design system.',
@@ -1028,7 +1024,7 @@ export const baseProjects = [
       {
         title: 'Responsibilities',
         items: [
-          'Synthesized stakeholder and user input to align payroll, reimbursements, leave, invoicing, and time-tracking workflows with business rules and team needs.',
+          'Synthesized stakeholder and user input to align each workflow with business rules and team needs.',
           'Led the overall product design from discovery to delivery.',
           'Conducted stakeholder and user interviews to gather requirements and validate workflows.',
           'Designed the full product UI, UX, and design system.',
@@ -1039,14 +1035,14 @@ export const baseProjects = [
       {
         title: 'Key Challenges',
         items: [
-          'Supporting detailed workflows across payroll, reimbursements, leave, invoicing, and project-based time tracking.',
-          'Replacing long-standing spreadsheet, Jira, and Confluence processes with a system users would trust enough to adopt daily.',
+          'Keeping rule-heavy workflows usable, from payroll to project-based time tracking.',
+          'Replacing long-standing habits with a system people would trust enough to use daily.',
         ],
       },
       {
         title: 'Design Decisions',
         items: [
-          'Created a consistent navigation system across time logging, payroll, invoicing, leave, and employee management.',
+          'Created one consistent navigation system across every module.',
           'Designed separate but connected admin and employee experiences so each role saw the right tools.',
           'Restructured payroll, reimbursements, and invoicing into clearer verification, approval, and review flows.',
           'Established reusable patterns for tables, forms, dialogs, and status indicators to reduce the learning curve.',
@@ -1059,7 +1055,6 @@ export const baseProjects = [
           'Cut down on manual assembly work for payroll and invoice preparation.',
           'Made it easier to review time logs, leave, and employee activity without jumping between systems.',
           'Helped admins spot incomplete logs and missing entries sooner.',
-          'Kept employee data, rates, and reporting in one place for faster operational follow-up.',
         ],
       },
     ],
@@ -1077,7 +1072,7 @@ export const baseProjects = [
       'Docker',
     ],
     outcome:
-      'Chronomedia brought time logging, payroll, reimbursements, leave, invoicing, rate data, and reporting into one system, making the work faster to run, easier to review, and easier to trust.',
+      'Operations work became faster to run, easier to review, and easier to trust.',
     builderSignal:
       'Translated workflow decisions into frontend-ready screens and collaborated closely with implementation and QA as the system took shape.',
     productThinking:
@@ -1218,15 +1213,6 @@ export const baseProjects = [
           'Used prototypes to compare competing approaches and drive alignment.',
         ],
       },
-      {
-        title: 'Impact',
-        items: [
-          'Improved onboarding and first-time user experience.',
-          'Delivered clearer, more structured report pages for property insights.',
-          'Standardized the product UI through a unified design system.',
-          'Made navigation more usable across a complex multi-role platform.',
-        ],
-      },
     ],
     outcome:
       'The product now gives buyers and homeowners a clearer way to compare homes, anticipate maintenance, and make decisions with the real cost of ownership in view.',
@@ -1316,7 +1302,6 @@ export const baseProjects = [
       'Designed the complete UI and UX for the platform.',
       'Created the design system used across the product.',
       'Developed wireframes, high-fidelity mockups, and interactive prototypes.',
-      'Designed user flows for visitors, supporters, and missionaries.',
       'Assisted with early frontend implementation to protect design-system quality.',
     ],
     caseStudySections: [
@@ -1327,7 +1312,6 @@ export const baseProjects = [
           'Designed the complete UI and UX for the platform.',
           'Created the design system used across the product.',
           'Developed wireframes, high-fidelity mockups, and interactive prototypes.',
-          'Designed user flows for visitors, supporters, and missionaries.',
           'Assisted with early frontend implementation to protect design-system quality.',
         ],
       },
@@ -1343,8 +1327,6 @@ export const baseProjects = [
         items: [
           'Simplified flows across visitor, supporter, and missionary roles.',
           'Created clear navigation patterns for a multi-role platform.',
-          'Used a structured design system to maintain consistency as the product grew.',
-          'Focused on reducing friction in donation and support flows.',
           'Designed a mobile-friendly experience for missionaries working in the field.',
         ],
       },
@@ -1359,7 +1341,7 @@ export const baseProjects = [
       },
     ],
     outcome:
-      'Missionaries and supporters got a platform that made content updates easier, reduced friction in the donation flow, and helped missions reach a wider audience.',
+      'Missionaries got one place to share their work and receive support, which helped missions reach a wider audience.',
     gallery: [
       {
         src: '/assets/work/harvest21/Information Architecture.png',
@@ -1438,14 +1420,11 @@ export const baseProjects = [
     responsibilities: [
       'Mapped workflow input to Lean study requirements and on-the-floor usability.',
       'Led the UI/UX direction for the full Lean work-observation platform.',
-      'Designed the setup flow that starts a new project and defines the process context.',
-      'Created reusable patterns for dense forms, tables, and step-driven workflows.',
     ],
     caseStudySections: [
       {
         title: 'Workflow Foundation',
         items: [
-          'Led the UI/UX direction for the full Lean work-observation platform.',
           'Designed the setup flow that starts a new project and defines the process context.',
           'Created reusable patterns for dense forms, tables, and step-driven workflows.',
         ],
@@ -1469,14 +1448,13 @@ export const baseProjects = [
       {
         title: 'Impact',
         items: [
-          'Turned field observations into reusable digital studies instead of paper packets.',
           'Reduced back-and-forth when comparing manual, machine, and walking time across studies.',
           'Kept improvement follow-up tied to the same sequence that captured the observations.',
         ],
       },
     ],
     outcome:
-      'Lean teams could run work-observation and line-balance studies in one repeatable digital flow, with clearer comparisons and easier review.',
+      'Lean teams moved their studies off paper and into one repeatable digital flow.',
     gallery: [
       {
         src: '/assets/work/workrite/Work Combination.png',
@@ -1573,25 +1551,21 @@ export const baseProjects = [
       {
         title: 'Design Decisions',
         items: [
-          'Designed separate but connected experiences for kids and parents.',
           'Simplified financial concepts into child-friendly interactions built around practice and responsibility.',
           'Focused on strong visual clarity and intuitive navigation.',
           'Structured financial information so it worked for both children and parents and made learning progress easy to review.',
-          'Used a shared design system to keep the product cohesive.',
         ],
       },
       {
         title: 'Impact',
         items: [
-          'Gave kids a hands-on allowance workflow with visible savings, goals, and consequences.',
+          'Gave kids an allowance workflow with visible savings, goals, and consequences.',
           'Let parents guide the learning without having to micromanage every interaction.',
-          'Made the financial-learning model feel more practical than a classroom lesson.',
-          'Kept the kid and parent roles distinct while still feeling like one product.',
         ],
       },
     ],
     outcome:
-      'Kids can now practice saving and budgeting through their allowance in a kid-friendly interface, while parents can guide the learning in the same system.',
+      'Learning about money became hands-on practice instead of a lecture.',
     gallery: [
       {
         src: '/assets/work/kidough/Screen Shot 2022-03-22 at 1.48 2.png',
@@ -1715,9 +1689,6 @@ export const baseProjects = [
       {
         title: 'Impact',
         items: [
-          'Organized photo-review work into clearer steps for administrators.',
-          'Helped admins sort, locate, and act on large batches of images more efficiently.',
-          'Kept supporting tools accessible without crowding the main workflow.',
           'Reduced training overhead by making the interface easier to learn and revisit.',
         ],
       },
