@@ -105,10 +105,12 @@ describe('site pages', () => {
     expect(screen.getByText(/Example build log/)).toBeInTheDocument();
   });
 
-  it('features the lead projects above the rest of the work', () => {
+  it('lists all work in one section with featured projects first and highlighted', () => {
     renderAt('/');
 
-    expect(screen.getByRole('heading', { name: 'More work' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Work', level: 2 })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'More work' })).not.toBeInTheDocument();
+    expect(screen.getByText('10 weeks to production')).toBeInTheDocument();
   });
 
   it('sends old contact and projects pages to home', () => {

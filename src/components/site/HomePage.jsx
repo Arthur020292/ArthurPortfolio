@@ -87,26 +87,40 @@ function ProjectCard({ featured = false, project }) {
   const peekScreen = featured ? project.screens?.[1] : null;
 
   return (
-    <li className="reveal">
+    <li
+      className={`reveal ${
+        featured
+          ? 'col-span-3 max-[640px]:col-span-6'
+          : 'col-span-2 max-[900px]:col-span-3 max-[560px]:col-span-6'
+      }`}
+    >
       <Link className="group block" to={getProjectPath(project.slug)}>
-        <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]">
-          <SafeImage
-            alt=""
-            className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            fallbackLabel={project.name}
-            src={project.cardImage}
-          />
-          {peekScreen ? (
-            <img
+        {/* Featured work stays framed by crop marks, like a selected layer; the rest on hover. */}
+        <div className={featured ? 'crop-frame crop-frame-on' : 'crop-frame'}>
+          <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]">
+            <SafeImage
               alt=""
-              className="card-peek absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
-              decoding="async"
-              loading="lazy"
-              src={peekScreen.displaySrc}
+              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              fallbackLabel={project.name}
+              src={project.cardImage}
             />
-          ) : null}
+            {peekScreen ? (
+              <img
+                alt=""
+                className="card-peek absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                decoding="async"
+                loading="lazy"
+                src={peekScreen.displaySrc}
+              />
+            ) : null}
+          </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        {project.highlight ? (
+          <p className="mt-5 font-mono text-[0.74rem] text-accent">{project.highlight}</p>
+        ) : null}
+        <div
+          className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 ${project.highlight ? 'mt-1.5' : 'mt-4'}`}
+        >
           <h3
             className={`font-heading font-bold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent ${
               featured ? 'text-[1.35rem]' : 'text-[1.1rem]'
@@ -141,26 +155,16 @@ function Work() {
         id="work"
         intro="Products I designed and led, from AI-built internal platforms to healthcare and service websites."
       >
-        Selected work
+        Work
       </SectionHeading>
-      <ul className="mt-8 grid grid-cols-2 gap-x-8 gap-y-12 max-[640px]:grid-cols-1">
+      <ul className="mt-10 grid grid-cols-6 gap-x-8 gap-y-14">
         {featuredProjects.map((project) => (
           <ProjectCard featured key={project.slug} project={project} />
         ))}
+        {moreProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
       </ul>
-
-      {moreProjects.length ? (
-        <>
-          <h3 className="mt-20 border-t border-line pt-10 font-heading text-[1.15rem] font-bold tracking-[-0.02em] text-fg">
-            More work
-          </h3>
-          <ul className="mt-6 grid grid-cols-3 gap-x-6 gap-y-10 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
-            {moreProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </ul>
-        </>
-      ) : null}
     </section>
   );
 }

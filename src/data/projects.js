@@ -1,5 +1,5 @@
 import { baseProjects } from './projectRecords.js';
-import { browseProjectOrder, featuredProjectSlugs } from './projectPresentation.js';
+import { browseProjectOrder, featuredHighlights, featuredProjectSlugs } from './projectPresentation.js';
 import { validateBaseProjects } from './projectValidation.js';
 
 validateBaseProjects(baseProjects);
@@ -166,7 +166,9 @@ export function getProjectBySlug(slug) {
 }
 
 export function getFeaturedProjects() {
-  return getBrowseProjects().filter((project) => featuredProjectSlugs.includes(project.slug));
+  return getBrowseProjects()
+    .filter((project) => featuredProjectSlugs.includes(project.slug))
+    .map((project) => ({ ...project, highlight: featuredHighlights[project.slug] }));
 }
 
 export function getMoreProjects() {
