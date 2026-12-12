@@ -50,7 +50,8 @@
   --subtle: #9aa1ad;
   --line: #e7e9ee;
   --surface: #f6f7f9;
-  --accent: #e2603f;
+  --accent: #0f766e;
+  --accent-2: #6366f1;
 }
 
 .dark {
@@ -61,7 +62,8 @@
   --subtle: #6b7488;
   --line: #1d2537;
   --surface: #121a2d;
-  --accent: #f2875f;
+  --accent: #2dd4bf;
+  --accent-2: #818cf8;
 }
 
 @theme inline {
@@ -201,6 +203,49 @@ textarea:focus-visible,
   }
 }
 
+.build-log-window {
+  --log-line: 1.45rem;
+  height: calc(var(--log-line) * 8 + 1.5rem);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 2.2rem);
+}
+
+.build-log-lines {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.build-log-line {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  height: var(--log-line);
+  overflow: hidden;
+  line-height: var(--log-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes log-push {
+  from {
+    transform: translateY(var(--log-line));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes log-new {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .build-log-caret {
   display: inline-block;
   width: 0.5em;
@@ -219,11 +264,368 @@ textarea:focus-visible,
     animation: caret-blink 1s steps(1) infinite;
   }
 
+  .build-log-push {
+    animation: log-push 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .build-log-new {
+    animation: log-new 420ms ease-out both;
+  }
+
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
+  }
+}
+
+/* Crop marks on hover: corner brackets frame a standalone link, like a selection in a
+   design tool. Drawn with one pseudo-element, so nothing shifts when they appear. */
+.crop-hover {
+  position: relative;
+}
+
+.crop-hover::after {
+  --crop: var(--accent);
+  --arm: 5px;
+  --weight: 1.5px;
+  position: absolute;
+  inset: -5px -7px;
+  content: '';
+  pointer-events: none;
+  background:
+    linear-gradient(var(--crop), var(--crop)) top left / var(--arm) var(--weight),
+    linear-gradient(var(--crop), var(--crop)) top left / var(--weight) var(--arm),
+    linear-gradient(var(--crop), var(--crop)) top right / var(--arm) var(--weight),
+    linear-gradient(var(--crop), var(--crop)) top right / var(--weight) var(--arm),
+    linear-gradient(var(--crop), var(--crop)) bottom left / var(--arm) var(--weight),
+    linear-gradient(var(--crop), var(--crop)) bottom left / var(--weight) var(--arm),
+    linear-gradient(var(--crop), var(--crop)) bottom right / var(--arm) var(--weight),
+    linear-gradient(var(--crop), var(--crop)) bottom right / var(--weight) var(--arm);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.12);
+  transition:
+    opacity 180ms ease,
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.crop-hover:hover::after,
+.crop-hover:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crop-hover::after {
+    transform: none;
+  }
+}
+
+.logo-crop {
+  opacity: 0;
+  transform: scale(1.18);
+  transform-origin: 16px 16px;
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.group:hover .logo-crop,
+.group:focus-visible .logo-crop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-crop {
+    transform: none;
+  }
+}
+
+/* Hero background: a design tool's canvas (layout columns, rulers, a pointer crosshair),
+   two breathing glows, and the agent network. */
+.hero-backdrop {
+  --mx: -100px;
+  --my: -100px;
+  --ruler: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.hero-columns {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+.hero-columns span {
+  background: color-mix(in srgb, var(--accent) 3%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.dark .hero-columns span {
+  background: color-mix(in srgb, var(--accent) 3.5%, transparent);
+  border-inline-color: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.hero-ruler {
+  position: absolute;
+  overflow: hidden;
+  color: var(--subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+}
+
+.hero-ruler-top {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 18px;
+  border-bottom: 1px solid var(--ruler);
+  background-image:
+    linear-gradient(to right, var(--ruler) 1px, transparent 1px),
+    linear-gradient(to right, var(--ruler) 1px, transparent 1px);
+  background-position: 0 100%;
+  background-repeat: repeat-x;
+  background-size:
+    100px 10px,
+    10px 4px;
+}
+
+.hero-ruler-top span {
+  position: absolute;
+  top: 1px;
+  padding-left: 3px;
+  line-height: 1;
+}
+
+.hero-ruler-left {
+  top: 18px;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  border-right: 1px solid var(--ruler);
+  background-image:
+    linear-gradient(to bottom, var(--ruler) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ruler) 1px, transparent 1px);
+  background-position: 100% 0;
+  background-repeat: repeat-y;
+  background-size:
+    10px 100px,
+    4px 10px;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.hero-crosshair {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.hero-backdrop[data-pointer='on'] .hero-crosshair {
+  opacity: 1;
+}
+
+.hero-crosshair-x,
+.hero-crosshair-y {
+  position: absolute;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.hero-crosshair-x {
+  top: 0;
+  bottom: 0;
+  left: var(--mx);
+  width: 1px;
+}
+
+.hero-crosshair-y {
+  top: var(--my);
+  right: 0;
+  left: 0;
+  height: 1px;
+}
+
+.hero-crosshair-readout {
+  position: absolute;
+  top: 0;
+  left: var(--mx);
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 0 0 4px 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  line-height: 18px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.hero-glow-warm {
+  top: -18rem;
+  right: -10rem;
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 13%, transparent), transparent 65%);
+}
+
+.dark .hero-glow-warm {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 15%, transparent), transparent 65%);
+}
+
+.hero-glow-cool {
+  bottom: -22rem;
+  left: -14rem;
+  width: 50rem;
+  height: 50rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 65%);
+}
+
+.dark .hero-glow-cool {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 65%);
+}
+
+.agent-edge {
+  stroke: color-mix(in srgb, var(--fg) 13%, transparent);
+  stroke-width: 0.85;
+}
+
+.agent-hidden {
+  fill: color-mix(in srgb, var(--fg) 32%, transparent);
+}
+
+.agent-node {
+  fill: var(--bg);
+  stroke: color-mix(in srgb, var(--fg) 45%, transparent);
+  stroke-width: 1.5;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+.agent-node-accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.agent-label {
+  fill: var(--subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  transition: fill 300ms ease;
+}
+
+.agent-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform: scale(0.4);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 300ms ease,
+    transform 400ms ease;
+}
+
+.agent-active .agent-ring {
+  opacity: 0.7;
+  transform: scale(1);
+}
+
+.agent-active .agent-node {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.agent-active .agent-label {
+  fill: var(--accent);
+}
+
+.agent-signal {
+  stroke: var(--accent);
+  stroke-dasharray: 6 94;
+  stroke-dashoffset: 6;
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+  stroke-width: 1.5;
+}
+
+.agent-signal-strong {
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 10;
+  stroke-opacity: 1;
+  stroke-width: 2.25;
+}
+
+.agent-fire {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes agent-travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes agent-fire {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes glow-breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-signal {
+    animation: agent-travel 1s linear both;
+  }
+
+  .agent-fire {
+    animation: agent-fire 900ms ease-out both;
+  }
+
+  .hero-glow-warm,
+  .hero-glow-cool {
+    animation: glow-breathe 12s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-cool {
+    animation-delay: -6s;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-ruler-left {
+    display: none;
   }
 }

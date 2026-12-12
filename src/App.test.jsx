@@ -23,7 +23,7 @@ describe('site pages', () => {
   it('renders every home section on one page', () => {
     renderAt('/');
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hey, I’m Arthur!');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I design products and lead the AI teams that build them.');
     for (const id of ['work', 'skills', 'experience', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
@@ -113,7 +113,7 @@ describe('site pages', () => {
 
   it('sends old contact and projects pages to home', () => {
     renderAt('/contact/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Hey, I’m Arthur!');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I design products and lead the AI teams that build them.');
   });
 
   it('shows a 404 for unknown paths', () => {

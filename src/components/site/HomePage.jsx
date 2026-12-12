@@ -3,68 +3,83 @@ import { APPROACH_PATH, LINKEDIN_URL, PORTFOLIO_RESUME_PATH } from '../../portfo
 import { getProjectPath } from '../../portfolio/routes';
 import { Link } from '../../router-dom';
 import { BuildLog } from './BuildLog';
+import { HeroBackdrop } from './HeroBackdrop';
 import { ContactForm } from './ContactForm';
 import { SafeImage } from './SafeImage';
 import { SectionHeading } from './SectionHeading';
 import { StatusBadge } from './StatusBadge';
 
-function Squiggle() {
-  return (
-    <svg aria-hidden="true" className="h-3 w-16 text-accent" fill="none" viewBox="0 0 64 12">
-      <path
-        d="M2 6c4-5 8-5 12 0s8 5 12 0 8-5 12 0 8 5 12 0 8-5 12 0"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
-
 function Hero() {
+  const { hero } = aboutContent;
+
   return (
-    <section aria-labelledby="hero-title" className="pt-20 pb-4 max-[640px]:pt-12">
-      <h1
-        className="font-heading text-[clamp(2.2rem,5vw,3rem)] leading-[1.1] font-bold tracking-[-0.035em] text-fg"
-        id="hero-title"
+    <div className="relative isolate overflow-x-clip">
+      <HeroBackdrop />
+      <section
+        aria-labelledby="hero-title"
+        className="container-wide grid grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center gap-14 pt-24 pb-16 max-[900px]:grid-cols-1 max-[900px]:gap-14 max-[640px]:pt-14"
       >
-        Hey, I’m <span className="text-accent">Arthur</span>!
-      </h1>
-      <div className="mt-6 grid gap-4 text-[1.02rem] leading-[1.8] text-muted">
-        {aboutContent.summary.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-      <Link
-        className="group mt-6 inline-flex items-center gap-2 text-[0.95rem] font-semibold text-fg transition-colors hover:text-accent"
-        to={APPROACH_PATH}
-      >
-        How I build products with AI
-        <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-          →
-        </span>
-      </Link>
-      <div className="mt-8">
-        <BuildLog />
-      </div>
-      <div className="mt-10">
-        <Squiggle />
-      </div>
-      <div className="mt-8">
-        <p className="text-[0.85rem] font-semibold text-fg">Find me on</p>
-        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[0.92rem]">
-          <a className="text-link" href={LINKEDIN_URL} rel="noreferrer" target="_blank">
-            LinkedIn
-          </a>
-          <a className="text-link" href={PORTFOLIO_RESUME_PATH} rel="noreferrer" target="_blank">
-            Resume (PDF)
-          </a>
-          <Link className="text-link" to="/#contact">
-            Send a message
-          </Link>
+        <div>
+          <p className="text-[0.75rem] font-semibold tracking-[0.12em] text-accent uppercase">
+            {hero.eyebrow}
+          </p>
+          <h1
+            className="mt-4 font-heading text-[clamp(2.3rem,4.6vw,3.4rem)] leading-[1.06] font-bold tracking-[-0.04em] text-balance text-fg"
+            id="hero-title"
+          >
+            {hero.title}
+          </h1>
+          <p className="mt-6 max-w-[36rem] text-[1.02rem] leading-[1.8] text-muted">{hero.intro}</p>
+
+          <dl className="mt-8 grid max-w-[34rem] grid-cols-3 gap-6 border-y border-line py-5 max-[420px]:gap-4">
+            {hero.proof.map((item) => (
+              <div className="flex flex-col-reverse justify-end" key={item.label}>
+                <dt className="mt-1 text-[0.78rem] leading-[1.4] text-muted">{item.label}</dt>
+                <dd className="font-heading text-[1.5rem] leading-none font-bold tracking-[-0.03em] text-fg">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              className="rounded-full bg-fg px-5 py-2.5 text-[0.9rem] font-semibold text-bg transition-opacity hover:opacity-85"
+              to="/#work"
+            >
+              See the work
+            </Link>
+            <Link
+              className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[0.9rem] font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+              to={APPROACH_PATH}
+            >
+              How I build with AI
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.88rem] text-muted">
+            <a className="text-link crop-hover" href={LINKEDIN_URL} rel="noreferrer" target="_blank">
+              LinkedIn
+            </a>
+            <a className="text-link crop-hover" href={PORTFOLIO_RESUME_PATH} rel="noreferrer" target="_blank">
+              Resume (PDF)
+            </a>
+            <Link className="text-link crop-hover" to="/#contact">
+              Send a message
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div className="relative max-[900px]:max-w-[34rem]">
+          <div className="relative rounded-xl shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]">
+            <BuildLog />
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -121,7 +136,7 @@ function Work() {
   const moreProjects = getMoreProjects();
 
   return (
-    <section aria-labelledby="work" className="container-wide pt-20">
+    <section aria-labelledby="work" className="container-wide pt-8">
       <SectionHeading
         id="work"
         intro="Products I designed and led, from AI-built internal platforms to healthcare and service websites."
@@ -230,9 +245,7 @@ function Contact() {
 export function HomePage() {
   return (
     <>
-      <div className="container-site">
-        <Hero />
-      </div>
+      <Hero />
       <Work />
       <div className="container-site">
         <Skills />

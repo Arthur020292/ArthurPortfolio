@@ -54,13 +54,19 @@ export const aboutContent = {
       role: 'Earlier roles',
     },
   ],
-  summary: [
-    'I’m a senior product designer who designs products and leads the AI-assisted teams that build them, from the first decision to production.',
-    'Most recently I took Switchboard, Chromedia’s service desk, from first commit to production in about ten weeks, owning the product decisions, the process and every release. My earlier work turns complex workflows into clear interfaces across healthcare, internal tools and operations platforms.',
-  ],
+  hero: {
+    eyebrow: 'Arthur Baduyen · Senior Product Designer',
+    title: 'I design products and lead the AI teams that build them.',
+    intro:
+      'Most recently I took Switchboard, Chromedia’s service desk, from first commit to production in about ten weeks, owning the product decisions, the process and every release. Before that, I turned complex workflows into clear interfaces for healthcare, internal tools and operations platforms.',
+    proof: [
+      { label: 'from first commit to production', value: '10 weeks' },
+      { label: 'CATS releases, July to December', value: '43' },
+      { label: 'platforms built with AI teams', value: '3' },
+    ],
+  },
   supportingLine:
     'Product designer who designs products and leads the AI-assisted teams that build them.',
-  title: "Hi, I'm Arthur,\na Product Designer.",
   tools: [
     'Figma',
     'Framer',

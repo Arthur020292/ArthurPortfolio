@@ -1,6 +1,6 @@
 import { LINKEDIN_URL, PORTFOLIO_RESUME_PATH, SITE_NAME } from '../../portfolio/constants';
 
-const linkClass = 'transition-colors hover:text-fg';
+const linkClass = 'crop-hover transition-colors hover:text-fg';
 
 export function SiteFooter() {
   return (
