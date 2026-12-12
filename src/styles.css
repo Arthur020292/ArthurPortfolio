@@ -359,12 +359,12 @@ textarea:focus-visible,
 
 .hero-columns span {
   background: color-mix(in srgb, var(--accent) 3%, transparent);
-  border-inline: 1px solid color-mix(in srgb, var(--accent) 6%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--accent) 4%, transparent);
 }
 
 .dark .hero-columns span {
   background: color-mix(in srgb, var(--accent) 3.5%, transparent);
-  border-inline-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-inline-color: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .hero-ruler {

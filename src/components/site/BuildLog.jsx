@@ -85,7 +85,7 @@ export function BuildLog() {
           <span className="size-2 rounded-full bg-line" />
           <span className="size-2 rounded-full bg-line" />
         </span>
-        <span className="font-mono text-[0.68rem] text-subtle">ticket → production</span>
+        <span className="font-mono text-[0.68rem] text-subtle">backlog → production</span>
       </figcaption>
       <p className="sr-only">
         Example build log: an AI project manager hands tickets to eight AI developers,

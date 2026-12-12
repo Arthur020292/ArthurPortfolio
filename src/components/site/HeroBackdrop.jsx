@@ -53,7 +53,8 @@ export function HeroBackdrop() {
       <div className="hero-glow hero-glow-warm" />
       <div className="hero-glow hero-glow-cool" />
 
-      <div className="hero-columns container-wide absolute inset-y-0 left-1/2 -translate-x-1/2">
+      {/* Columns span the container including its side padding, so content sits inside them. */}
+      <div className="hero-columns absolute inset-y-0 left-1/2 w-full max-w-[64rem] -translate-x-1/2">
         <div className="grid h-full grid-cols-12 gap-6 max-[640px]:grid-cols-4 max-[640px]:gap-4">
           {Array.from({ length: COLUMNS }, (_, index) => (
             <span className={index >= 4 ? 'max-[640px]:hidden' : undefined} key={index} />
