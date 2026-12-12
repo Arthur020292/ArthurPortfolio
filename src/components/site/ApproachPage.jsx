@@ -2,6 +2,7 @@ import { approachContent } from '../../data/approachContent';
 import { getProjectPath } from '../../portfolio/routes';
 import { Link } from '../../router-dom';
 import { ContentSection } from './ContentSection';
+import { PipelineDiagram } from './PipelineDiagram';
 
 const caseStudies = [
   { name: 'Switchboard', note: 'Service desk, about ten weeks to production', slug: 'switchboard' },
@@ -24,6 +25,10 @@ export function ApproachPage() {
         </h1>
         <p className="mt-5 text-[1.05rem] leading-[1.8] text-muted">{approachContent.summary}</p>
       </header>
+
+      <div className="mt-10">
+        <PipelineDiagram />
+      </div>
 
       <div className="mt-12 grid gap-10 border-t border-line pt-10">
         {approachContent.sections.map((section) => (

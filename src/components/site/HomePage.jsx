@@ -2,6 +2,7 @@ import { aboutContent, getFeaturedProjects, getMoreProjects } from '../../data';
 import { APPROACH_PATH, LINKEDIN_URL, PORTFOLIO_RESUME_PATH } from '../../portfolio/constants';
 import { getProjectPath } from '../../portfolio/routes';
 import { Link } from '../../router-dom';
+import { BuildLog } from './BuildLog';
 import { ContactForm } from './ContactForm';
 import { SafeImage } from './SafeImage';
 import { SectionHeading } from './SectionHeading';
@@ -44,6 +45,9 @@ function Hero() {
         </span>
       </Link>
       <div className="mt-8">
+        <BuildLog />
+      </div>
+      <div className="mt-10">
         <Squiggle />
       </div>
       <div className="mt-8">
@@ -65,16 +69,27 @@ function Hero() {
 }
 
 function ProjectCard({ featured = false, project }) {
+  const peekScreen = featured ? project.screens?.[1] : null;
+
   return (
-    <li>
+    <li className="reveal">
       <Link className="group block" to={getProjectPath(project.slug)}>
-        <div className="aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]">
           <SafeImage
             alt=""
             className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             fallbackLabel={project.name}
             src={project.cardImage}
           />
+          {peekScreen ? (
+            <img
+              alt=""
+              className="card-peek absolute inset-0 size-full object-cover object-top opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+              decoding="async"
+              loading="lazy"
+              src={peekScreen.displaySrc}
+            />
+          ) : null}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <h3

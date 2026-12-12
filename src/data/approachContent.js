@@ -1,3 +1,46 @@
+export const pipelineSteps = [
+  {
+    owner: 'AI project manager',
+    title: 'Ticket',
+    body: 'Work starts as a ticket with acceptance criteria. The AI project manager claims it on a shared ledger and hands it to a free developer, oldest first.',
+  },
+  {
+    owner: 'AI developer, approved by me',
+    title: 'Plan',
+    body: 'The developer reads the code and writes a plan. Nothing gets built until the plan is approved, because an agent will build the wrong thing with total confidence.',
+  },
+  {
+    owner: 'AI developer',
+    title: 'Tests first',
+    body: 'Tests are written from the acceptance criteria before the code, so they check what the ticket asked for rather than what the code happens to do.',
+  },
+  {
+    owner: 'AI developer',
+    title: 'Build',
+    body: 'The developer builds in its own workspace with its own database and ports, so several agents can work in parallel without stepping on each other.',
+  },
+  {
+    owner: 'AI reviewer',
+    title: 'Review',
+    body: 'An independent AI reviewer reads the merge request and reports only what it is confident about. Findings go back to the developer, not into a backlog.',
+  },
+  {
+    owner: 'CI pipeline',
+    title: 'Checks',
+    body: 'The full test suites and security checks run on the current main branch. A red pipeline never merges, and guards block anything that skipped a step.',
+  },
+  {
+    owner: 'Me',
+    title: 'Sign-off',
+    body: 'If a person can see the change, I click through it on a local preview with demo data and check it against the design rules before it ships.',
+  },
+  {
+    owner: 'AI project manager, approved by me',
+    title: 'Release',
+    body: 'Changes go to QA first, then production, with release notes written as they ship. The decision behind the change is already on record.',
+  },
+];
+
 export const approachContent = {
   title: 'How I build products with AI',
   summary:

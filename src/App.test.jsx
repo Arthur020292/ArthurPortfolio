@@ -87,6 +87,24 @@ describe('site pages', () => {
     expect(caseStudies.querySelector('a[href="/projects/cats/"]')).toBeInTheDocument();
   });
 
+  it('steps through the pipeline diagram on the approach page', () => {
+    renderAt('/how-i-build/');
+
+    const diagram = screen.getByRole('region', { name: 'How a change moves from ticket to release' });
+    expect(diagram).toHaveTextContent('AI project manager');
+    fireEvent.click(screen.getByRole('button', { name: /Sign-off/ }));
+    expect(screen.getByRole('button', { name: /Sign-off/ })).toHaveAttribute('aria-current', 'step');
+    expect(diagram).toHaveTextContent('local preview with demo data');
+    fireEvent.keyDown(screen.getByRole('button', { name: /Sign-off/ }), { key: 'ArrowRight' });
+    expect(screen.getByRole('button', { name: /Release/ })).toHaveAttribute('aria-current', 'step');
+  });
+
+  it('shows the example build log in the hero', () => {
+    renderAt('/');
+
+    expect(screen.getByText(/Example build log/)).toBeInTheDocument();
+  });
+
   it('features the lead projects above the rest of the work', () => {
     renderAt('/');
 

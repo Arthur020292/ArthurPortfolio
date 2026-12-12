@@ -1,6 +1,6 @@
 export function ContentSection({ section }) {
   return (
-    <section>
+    <section className="reveal">
       <h2 className="font-heading text-[1.2rem] font-bold tracking-[-0.02em] text-fg">
         {section.title}
       </h2>

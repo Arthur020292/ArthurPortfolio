@@ -2,6 +2,7 @@ import { getBrowseProjects } from '../../data';
 import { getProjectPath } from '../../portfolio/routes';
 import { Link } from '../../router-dom';
 import { ContentSection } from './ContentSection';
+import { CountUp } from './CountUp';
 import { ScreenCarousel } from './ScreenCarousel';
 import { StatusBadge } from './StatusBadge';
 
@@ -72,7 +73,7 @@ export function ProjectPage({ project }) {
               <div className="flex flex-col-reverse justify-end" key={stat.label}>
                 <dt className="mt-1 text-[0.8rem] leading-[1.4] text-muted">{stat.label}</dt>
                 <dd className="font-heading text-[1.6rem] leading-none font-bold tracking-[-0.03em] text-fg">
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </dd>
               </div>
             ))}
