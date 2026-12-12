@@ -1,9 +1,5 @@
 import { baseProjects } from './projectRecords.js';
-import {
-  browseProjectOrder,
-  featuredProjectOrder,
-  portfolioProjectColors,
-} from './projectPresentation.js';
+import { browseProjectOrder, featuredProjectSlugs } from './projectPresentation.js';
 import { validateBaseProjects } from './projectValidation.js';
 
 validateBaseProjects(baseProjects);
@@ -58,7 +54,7 @@ function createScreens(project) {
 function createSeoTitle(project) {
   return (
     project.seoTitle ||
-    `${project.name} ${project.category} Case Study | Product Designer Portfolio | Arthur Baduyen`
+    `${project.name} ${project.category} Case Study | Arthur Baduyen, Product Designer`
   );
 }
 
@@ -79,10 +75,9 @@ function createSeoKeywords(project) {
         project.focus,
         project.role,
         'Product Designer portfolio',
-        'UI/UX designer portfolio',
         'product design case study',
-        'AI-assisted workflow',
-        'frontend-ready design',
+        'AI-assisted product delivery',
+        'design-led product builder',
       ]
         .filter(Boolean)
         .flatMap((entry) => String(entry).split(',').map((item) => item.trim()))
@@ -153,7 +148,6 @@ function orderProjectsBySlugs(slugs, sourceProjects) {
 
 export const projects = baseProjects.map((project, index) => ({
   ...project,
-  accentColor: portfolioProjectColors[project.slug]?.color || '#ead8b2',
   caseStudySections: createCaseStudySections(project),
   caseStudyTools: project.caseStudyTools || [],
   order: index,
@@ -172,7 +166,11 @@ export function getProjectBySlug(slug) {
 }
 
 export function getFeaturedProjects() {
-  return orderProjectsBySlugs(featuredProjectOrder, projects);
+  return getBrowseProjects().filter((project) => featuredProjectSlugs.includes(project.slug));
+}
+
+export function getMoreProjects() {
+  return getBrowseProjects().filter((project) => !featuredProjectSlugs.includes(project.slug));
 }
 
 export function getBrowseProjects() {

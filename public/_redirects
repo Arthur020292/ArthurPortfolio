@@ -1,4 +1,8 @@
 /about /
+/projects /#work
+/projects/ /#work
+/contact /#contact
+/contact/ /#contact
 /work.html /
 /design1 /
 /design1/ /
@@ -6,7 +10,7 @@
 /design2 /
 /design2/ /
 /design2/about /
-/design2/contact /contact/
+/design2/contact /#contact
 /design2/projects/:slug /projects/:slug/
 /designs/editorial-split /
 /designs/editorial-split/projects/:slug /projects/:slug/

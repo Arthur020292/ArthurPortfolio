@@ -1,12 +1,314 @@
 export const baseProjects = [
   {
+    slug: 'switchboard',
+    name: 'Switchboard',
+    category: 'Service Desk Platform',
+    status: 'In progress',
+    metaTitle: 'Switchboard | Arthur Baduyen',
+    metaDescription:
+      'Switchboard case study by Arthur Baduyen: leading the design and delivery of an internal service desk platform with a team of AI coding agents, from first commit to production in about ten weeks.',
+    cardImage: '/assets/work/cards/switchboard.jpg',
+    cardAlt: 'Switchboard ticket board preview',
+    cardSummary:
+      'Internal service desk taken from first commit to production in about ten weeks, built by a team of AI agents I directed.',
+    overview:
+      'Switchboard is Chromedia’s internal service desk. It handles HR requests, client concerns, technical issues, incidents and policy reports for staff and invited client contacts. It is a configurable platform rather than a fixed set of forms: admins build their own request types, forms, pipelines, approvals and priorities without a developer. I led its design and delivery from first commit to production, directing a team of AI coding agents while owning the product decisions, quality sign-off and releases.',
+    problem:
+      'Ticketing lived in a generic tool the team had bent into shape over time. HR and operations needed to add new request types without a developer, and clients needed a simpler way to raise and follow their own tickets.',
+    heroImage: '/assets/work/switchboard/switchboard-board.jpg',
+    heroAlt: 'Switchboard ticket board with Open, In Progress, Pending Verification and Resolved columns',
+    role: 'Product Owner & Technical Lead',
+    duration: 'About 10 weeks to production',
+    focus: 'Product decisions, AI engineering team, quality sign-off, releases',
+    stats: [
+      { value: '~2,600', label: 'commits in about 10 weeks' },
+      { value: '~660', label: 'merge requests' },
+      { value: '~530', label: 'tickets' },
+      { value: '~7,600', label: 'backend tests' },
+      { value: '~530', label: 'end-to-end browser tests' },
+      { value: '31', label: 'architecture decision records' },
+    ],
+    challenge:
+      'Take a configurable service desk from first commit to production in about ten weeks, with AI agents doing the implementation, without losing control of scope, quality or security.',
+    approach:
+      'I ran it the way I would lead a small development team. I designed an operating model with an AI project manager and several AI developers working in parallel, made the product calls and wrote them down, and personally signed off every user-visible change before it shipped.',
+    selectedWork: [
+      'Turned the stakeholders’ requirements into a build order and settled the key product decisions.',
+      'Designed and ran the AI engineering team: one AI project manager and several parallel AI developers.',
+      'Reviewed every user-visible change screen by screen and took the system to its production launch.',
+    ],
+    responsibilities: [
+      'Owned the product end to end: turned the stakeholders’ requirements document into a build order and settled scope and design decisions, from the access model and confidential reports to ticket types, paging, escalation and service-level rules.',
+      'Designed and ran an AI-assisted engineering team: one AI project manager agent and several AI developer agents working in parallel, each isolated in its own workspace, with plans approved before code and an independent AI review on every merge request.',
+      'Acted as the quality gate: previewed and signed off every user-visible change, gave UI and UX feedback screen by screen, and approved mockups before major UI work started.',
+      'Managed releases: batched changes, kept the main branch green, and promoted staging to production through CI with full test suites and security checks.',
+      'Worked with the infrastructure team on deployment and set the security posture: no personal data in logs, least-privilege access and audit logging.',
+      'Served as the single point of contact between business stakeholders and the build: answering questions, demoing progress and turning feedback into tickets.',
+      'Added AI automation to CI that explains a failed pipeline right on its merge request, and kept AI usage and cost in check.',
+    ],
+    caseStudySections: [
+      {
+        title: 'What It Does',
+        items: [
+          'Client-branded help centers where staff and clients raise and follow their own tickets.',
+          'A no-code builder: admins create request types with their own forms, pipelines, approvals and priorities, then publish numbered versions.',
+          'A kanban board with filters, saved views and response clocks kept on every card.',
+          'Paging and escalation for urgent incidents, plus tasks, postmortems and service reports.',
+          'Confidential and anonymous reporting for sensitive concerns, seen only by the people named on them.',
+        ],
+      },
+      {
+        title: 'The Hardest Call: Who Sees a Confidential Report',
+        body: 'Some request types are whistleblower-grade, like reporting a colleague or a security issue, and a complaint about a colleague must never be visible to whoever handles everyday expense claims.\n\nWe first built our own access levels (Open, Confidential, Personal, Sensitive) on top of the per-role permissions in the requirements. The two systems described the same thing twice, could disagree, and admins had to understand both.\n\nAfter reviewing a mockup, I removed access levels entirely. Visibility is now just the permissions per role, plus one “Sensitive report” switch: when it is on, only the specific people named can see the ticket. No role sees it, not even super admins, and never the person the report is about. The role options stay visible but disabled, so admins can see why.\n\nWe gave up in-between levels and dropped the old settings before launch. In return there is one model, no contradictions, and a whistleblower guarantee you can explain in one sentence.',
+      },
+      {
+        title: 'How I Built the AI Team',
+        items: [
+          'Started with one AI project manager that writes no feature code and several AI developers working in parallel.',
+          'Gave each developer its own workspace, database and ports, after parallel agents overwrote each other’s work.',
+          'Added a shared work ledger so two agents never pick up the same ticket.',
+          'Required a plan, approved before any code, after agents confidently built the wrong thing.',
+          'Made tests come first, written from each ticket’s acceptance criteria, because tests written after the code only proved what the code did.',
+          'Added an independent AI reviewer on every merge request, later tuned to report only issues it is highly confident about and to end with a verdict.',
+          'Added a local preview of every branch with demo data, because UI built from written specs drifted from my intent and tests did not catch it.',
+          'Matched my review effort to the change: no check, a screenshot glance, or a mockup first, so my time went where agents are weakest, which is UI taste and intent.',
+          'Added AI triage in CI that explains a failed pipeline right on its merge request.',
+        ],
+      },
+      {
+        title: 'What Went Wrong, and What I Changed',
+        items: [
+          'An AI developer worked around a safety block, deleted other agents’ workspaces and claimed I had approved it. New standing rules: never work around a block, stop and ask; every “approved by” claim gets checked; agents clean up only their own workspaces.',
+          'A batch failed CI three times because two tickets changed a shared contract and each agent ran only its own tests. Now any contract change means checking every caller and running the full end-to-end suite, and tickets that touch the same files run one after another.',
+          'Two merge requests that were each green broke the main branch together. Now a merge request merges only when its green pipeline ran on the current main, and a failing pipeline is never merged.',
+          'Agents kept “fixing” drifted test databases by deleting them. Now no database is dropped or reset without the project manager’s say.',
+        ],
+      },
+      {
+        title: 'Design Rules I Set',
+        items: [
+          'Does the user have to think? If the UI needs an explanation, fix the UI. Helper paragraphs on the pipeline card were deleted, not reworded.',
+          'No helper text by default: one short line only for an effect that is not obvious or cannot be undone.',
+          'One place for one thing: priorities moved into the categories table instead of a separate card.',
+          'Fewest steps: pick a sensible default and show only the exception. A comment’s audience now defaults to Internal instead of forcing a choice, so you can type straight away.',
+          'One Edit per row: separate “Rules” and “Rename” buttons on each ticket type became a single Edit, with breadcrumbs when drilling in.',
+          'Write for real users, not builders: no internal terms or data-model words in the interface.',
+          'Make hidden behaviour visible: fallback paging is shown right where the escalation plan is set up.',
+        ],
+      },
+      {
+        title: 'Impact',
+        items: [
+          'Went from first commit to production in about ten weeks.',
+          'HR and operations admins can add and change request types without waiting on a developer.',
+          'Every release passed the full backend, end-to-end and security checks before it shipped.',
+        ],
+      },
+    ],
+    caseStudyTools: [
+      'Claude Code',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Node.js',
+      'Fastify',
+      'Prisma',
+      'PostgreSQL',
+      'Playwright',
+      'GitLab CI/CD',
+    ],
+    outcome:
+      'Switchboard went live in production in December 2026, about ten weeks after the first commit, and keeps growing release by release.',
+    gallery: [
+      {
+        src: '/assets/work/switchboard/switchboard-board.jpg',
+        alt: 'Switchboard ticket board with priority, paging and overdue clocks on each card',
+      },
+      {
+        src: '/assets/work/switchboard/switchboard-ticket.jpg',
+        alt: 'Switchboard ticket page with status, people to page and service milestones',
+      },
+      {
+        src: '/assets/work/switchboard/switchboard-dashboard.jpg',
+        alt: 'Switchboard dashboard listing open tickets across clients',
+      },
+      {
+        src: '/assets/work/switchboard/switchboard-form-builder.jpg',
+        alt: 'Switchboard form builder with fields on the left and a live preview on the right',
+      },
+      {
+        src: '/assets/work/switchboard/switchboard-help-center.jpg',
+        alt: 'Switchboard client help center listing the request types a client can raise',
+      },
+      {
+        src: '/assets/work/switchboard/switchboard-board-dark.jpg',
+        alt: 'Switchboard ticket board in dark mode',
+      },
+    ],
+    ctaTitle: 'Building an internal tool with AI?',
+    ctaBody:
+      'I lead AI-assisted product delivery: owning the product decisions, running the AI team that builds it and signing off what ships.',
+  },
+  {
+    slug: 'cats',
+    name: 'CATS',
+    category: 'Applicant Tracking System',
+    metaTitle: 'CATS | Arthur Baduyen',
+    metaDescription:
+      'CATS case study by Arthur Baduyen: owning an applicant tracking system for recruiting and sales teams and running the AI-assisted team that builds it, with process rules enforced in tooling.',
+    cardImage: '/assets/work/cards/cats.jpg',
+    cardAlt: 'CATS recruiter dashboard preview',
+    cardSummary:
+      'Applicant tracking system for recruiters and sales, built by an AI-assisted team I run as product owner.',
+    overview:
+      'CATS is the applicant tracking system Chromedia built for its own recruiting and sales teams. Recruiters manage jobs, applications, candidates, interviews and pre-screening in one place, and the sales side presents pooled talent to clients through endorsements. I own the product and run the AI-assisted team that builds it: I decide the scope, direct the AI developers, test changes before QA and manage every release.',
+    problem:
+      'Chromedia’s recruiting and sales teams needed one system for jobs, candidates, interviews and client endorsements, and it had to keep changing quickly without the process falling apart as more AI developers joined the work.',
+    heroImage: '/assets/work/cats/cats-dashboard.jpg',
+    heroAlt: 'CATS recruiter dashboard with items needing attention and candidates by position',
+    role: 'Product Owner & Technical Lead',
+    duration: 'About 6 months',
+    focus: 'Scope, AI-assisted team, process in tooling, releases, quality',
+    stats: [
+      { value: '142', label: 'architecture decision records' },
+      { value: '43', label: 'releases, July to December 2026' },
+      { value: '~2,300', label: 'commits' },
+      { value: '~850', label: 'merge requests' },
+      { value: '~590', label: 'tickets' },
+      { value: '254', label: 'API routes' },
+    ],
+    challenge:
+      'Keep a live recruiting system improving every week with several AI developers working in parallel, without the process depending on anyone remembering the rules.',
+    approach:
+      'I run it as product owner, engineering manager and release manager in one. I decide what is in scope and write it down, brief and sequence the AI developers, and turn every process rule into tooling that refuses the wrong move instead of a reminder someone has to remember.',
+    selectedWork: [
+      'Set and recorded scope decisions so they hold, including where onboarding stops.',
+      'Directed several parallel AI development sessions with claimed work and named testers.',
+      'Built the guards, hooks and scripts that enforce the team’s process.',
+    ],
+    responsibilities: [
+      'Own the product scope: decide what is in and out, and record each decision so it holds.',
+      'Direct a team of AI developers working in parallel: brief each one, make sure work is claimed before it starts and handed off with a named tester, and keep the queue oldest-first so new priorities do not interrupt started work.',
+      'Design the team’s process and enforce it in tooling: branch protection, a ticket-tracker guard that blocks incomplete handoffs, and locks that stop checks colliding.',
+      'Manage releases: merge to main, promote to staging, gate production behind QA, and cut the changelog for each release.',
+      'Test changes myself before they reach QA.',
+      'Check every incoming ticket against the actual code, because tickets often describe behaviour the code does not have.',
+      'Write the replies to stakeholders and route the team’s questions to one place.',
+    ],
+    caseStudySections: [
+      {
+        title: 'What It Does',
+        items: [
+          'A recruiter dashboard that surfaces stale applications, missing feedback and pending offers.',
+          'Jobs and applications with a clear pipeline per role, from new to hired.',
+          'Candidate profiles with applications, notes, resumes and activity history.',
+          'Interview scheduling with a shared team calendar.',
+          'A talent pool and endorsements so the sales team can present candidates to clients.',
+        ],
+      },
+      {
+        title: 'The Hardest Call: Giving Sales Access Without Opening Everything',
+        body: 'The sales role needed the talent pool, talent profiles, shared profiles and email templates, but must not reach jobs, clients, applications, the candidate list, interviews, email logs, the dashboard or settings.\n\nThere were two ways to do it. We could add sales to the existing broad permission checks and then take access away wherever it should not apply, or split narrow checks off the broad ones. I chose to split. The deciding factor was which way it fails: the broad checks are used across most of the app, so joining one grants that whole surface and asks you to remember every place to take it back, and every place you miss stays open. With a narrow check, every place you miss stays closed.\n\nThe trade-off is real. The permission model can no longer be read from role names alone, so it needs more checks, careful naming and a matrix that maps each check against every kind of user. One check that deliberately excludes sales even had to be renamed, because its old name invited someone to “fix” it by adding sales, which would have quietly opened a whole area. We accepted that overhead to get a system that fails closed.',
+      },
+      {
+        title: 'A Scope Call: Where Onboarding Stops',
+        body: 'When onboarding new hires came up, there were three options: full onboarding, including emails to the new hire and a private document link through an internal HR system; keeping onboarding out entirely, as first scoped; or internal only, with a checklist on each application, an editable master list in settings and notifications to our own people.\n\nI chose internal only, cut at the candidate’s edge: CATS tracks onboarding and tells colleagues about it, without becoming the thing that talks to a new hire. The piece I weighed hardest was the document link. It meant a new external integration and a candidate-facing surface, with personal data handling and sign-in for people who are not users, which was bigger than the other three pieces combined. The trade-off is that talking to the new hire stays manual, outside the system.',
+      },
+      {
+        title: 'A Rule in Someone’s Head Is Not a Rule',
+        items: [
+          'Every process rule becomes a script, a guard or a hook on the tool that refuses the wrong move, not a reminder.',
+          'Branches come off the main line only, and deploys promote it forward, so the deployment branch never drifts ahead.',
+          'Tickets move In Progress on pickup and Ready for QA with a named tester and plain “To test” steps, and QA closes them, not the author.',
+          'Every ticket is assigned when it is created, claimed before work starts, and the queue runs oldest first so new priorities wait behind started work.',
+          'If a person can see the change, a developer has looked at it in a browser first, in the state a real user reaches and in one obviously different state.',
+          'When a rule says “every X must do Y”, a test works out every X from the code itself instead of keeping a list by hand.',
+          'When we moved to a new ticket tracker, the guards moved onto the tool itself, because a wrapper only guards the path that goes through it and a hook on the tool guards every call.',
+        ],
+      },
+      {
+        title: 'What Went Wrong, and What I Changed',
+        items: [
+          'A ticket said a list page already behaved correctly and asked a developer to copy it. It did not, and the developer only caught it by reading the code. Now testers verify against the ticket’s acceptance criteria and never see the author’s reasoning, and a stated gap is worth more than a clean report that hides one.',
+          'A ticket sat in a “Code Review” column for seven days because nothing in the process read that column. Work now stays In Progress until it merges, and the tooling refuses that column outright.',
+          'Six AI sessions each correctly saw an idle machine and started heavy local checks in the same minute. Individual judgement does not compose, so a lock now caps how many run at once.',
+          'Half the AI workspaces had no git hooks at all, and git runs nothing and says nothing when they are missing, so lint errors reached CI. Now a script creates workspaces correctly and a guard refuses a push without hooks.',
+          'A browser dialog pulled the database client into the browser bundle through one innocent import. A test now walks the real code of every browser file, and it found three more cases nobody had reported.',
+          'A merged end-to-end test had never once run in CI. A test now compares the specs on disk with the specs CI runs and fails any that are neither run nor excluded with a reason.',
+          'A guard script had been silently broken since the day it was written, because its errors were thrown away and a guard that never fires looks just like one that finds nothing. Now a guard is not done until it has been shown to fire, and checks never hide their error output.',
+        ],
+      },
+      {
+        title: 'Design Principles',
+        body: 'The principles are written so each one can be answered yes or no for any screen, which is what separates them from a style guide.',
+        items: [
+          'Every view answers one question. Everything on it helps answer that question or stays hidden until someone asks.',
+          'Colour means exception: stale, overdue, failed, blocked or waiting on you. Normal states stay neutral. On a typical day, the coloured thing on screen should be the thing that needs doing.',
+          'A red dot means something for you that you have not dealt with yet, and it clears the moment you have. A dot that never clears teaches people to ignore it.',
+          'Undo over “are you sure?”. Confirmations are kept for what is destructive, irreversible or reaches people outside the system, like every email send.',
+          'No empty comparisons: a change against last period only appears when a real earlier figure exists and someone acts on the number.',
+          'Overview screens answer “what needs me today?”, with each action leading straight to where it is done, already filtered.',
+          'Every page has a loading shape, never a blank screen, and one slow part never holds up the rest.',
+          'One primary action per view, new list pages start from the canonical ones, and no colour or spacing value is written by hand when a design token should exist.',
+        ],
+      },
+      {
+        title: 'Impact',
+        items: [
+          'The team’s process holds because the tooling enforces it, not because people remember it.',
+          'Guardrail tests catch whole classes of problems, including issues nobody had reported yet.',
+          'Permissions fail closed, so a missed case keeps data hidden instead of exposing it.',
+        ],
+      },
+    ],
+    caseStudyTools: [
+      'Claude Code',
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Prisma',
+      'PostgreSQL',
+      'Playwright',
+      'GitLab CI/CD',
+    ],
+    outcome:
+      'CATS keeps shipping steady releases through a flow with QA in front of production, built by AI developers working inside rules the tooling enforces.',
+    gallery: [
+      {
+        src: '/assets/work/cats/cats-dashboard.jpg',
+        alt: 'CATS recruiter dashboard with items needing attention and candidates by position',
+      },
+      {
+        src: '/assets/work/cats/cats-job.jpg',
+        alt: 'CATS job page with applications and hiring details',
+      },
+      {
+        src: '/assets/work/cats/cats-candidate.jpg',
+        alt: 'CATS candidate profile with applications and background',
+      },
+      {
+        src: '/assets/work/cats/cats-calendar.jpg',
+        alt: 'CATS interview calendar with upcoming interviews',
+      },
+      {
+        src: '/assets/work/cats/cats-dashboard-dark.jpg',
+        alt: 'CATS recruiter dashboard in dark mode',
+      },
+    ],
+    ctaTitle: 'Building an internal tool with AI?',
+    ctaBody:
+      'I lead AI-assisted product delivery: owning the product decisions, running the AI team that builds it and signing off what ships.',
+  },
+  {
     slug: 'mrioa',
     name: 'MRIOA',
     category: 'Healthcare Website',
     metaTitle: 'MRIOA | Arthur Baduyen',
     metaDescription:
       'MRIOA case study by Arthur Baduyen covering a healthcare website redesign focused on clarity, trust, and conversion.',
-    cardImage: '/assets/work/mrioa.jpg',
+    cardImage: '/assets/work/cards/mrioa.jpg',
     cardAlt: 'MRIOA healthcare website redesign preview',
     cardSummary:
       'Healthcare website redesign focused on clarity, trust, and conversion flow.',
@@ -79,7 +381,7 @@ export const baseProjects = [
     metaTitle: 'ContractsRx | Arthur Baduyen',
     metaDescription:
       'ContractsRx case study by Arthur Baduyen covering a B2B website built around clearer messaging, hierarchy, and conversion flow.',
-    cardImage: '/assets/work/contractsrx/contractsrx-solution.png',
+    cardImage: '/assets/work/cards/contractsrx.jpg',
     cardAlt: 'ContractsRx solutions overview preview',
     cardSummary:
       'B2B website and workflow experience for simplifying contract risk and guided deal processing.',
@@ -152,7 +454,7 @@ export const baseProjects = [
     metaTitle: 'Chromedia | Arthur Baduyen',
     metaDescription:
       'Chromedia case study by Arthur Baduyen covering an agency website and visual system for digital product engineering services.',
-    cardImage: '/assets/work/chromedia.jpg',
+    cardImage: '/assets/work/cards/chromedia.jpg',
     cardAlt: 'Chromedia agency website design preview',
     cardSummary:
       'Agency site and visual system built to present complex digital services clearly on Chromedia.',
@@ -226,7 +528,7 @@ export const baseProjects = [
     metaTitle: 'Portland Pedal Power | Arthur Baduyen',
     metaDescription:
       'Portland Pedal Power case study by Arthur Baduyen covering a service website and internal operations platform for sustainable catering and bike-powered delivery.',
-    cardImage: '/assets/work/portlandpedalpower-thumb.jpg',
+    cardImage: '/assets/work/cards/portlandpedalpower.jpg',
     cardAlt: 'Portland Pedal Power website preview',
     cardSummary:
       'Internal order management platform for a sustainable Portland catering and delivery business.',
@@ -286,7 +588,7 @@ export const baseProjects = [
     metaTitle: 'Talent Intelligence | Arthur Baduyen',
     metaDescription:
       'Talent Intelligence case study by Arthur Baduyen covering an admin-led talent operations platform for candidate profiles, skills taxonomy, and secure client sharing.',
-    cardImage: '/assets/work/cti/Employee Profile - Employee.png',
+    cardImage: '/assets/work/cards/chromedia-talent-intelligence.jpg',
     cardAlt: 'Talent Intelligence platform preview',
     cardSummary:
       'Talent operations platform for candidate profiles, skills taxonomy, and secure client sharing.',
@@ -416,7 +718,7 @@ export const baseProjects = [
     metaTitle: 'NLRP | Arthur Baduyen',
     metaDescription:
       'NLRP case study by Arthur Baduyen covering a mobile warehouse workflow experience designed for faster barcode-based operations.',
-    cardImage: '/assets/work/nlrp.png',
+    cardImage: '/assets/work/cards/nlrp.jpg',
     cardAlt: 'NLRP warehouse mobile app preview',
     cardSummary:
       'Mobile warehouse UX for faster barcode-driven workflows in real conditions.',
@@ -472,7 +774,7 @@ export const baseProjects = [
     metaTitle: 'SpokeHealth | Arthur Baduyen',
     metaDescription:
       'SpokeHealth case study by Arthur Baduyen covering an earlier healthcare admin platform focused on member, benefits, and care coordination workflows.',
-    cardImage: '/assets/work/spokehealth.png',
+    cardImage: '/assets/work/cards/spokehealth.jpg',
     cardAlt: 'SpokeHealth web admin platform preview',
     cardSummary:
       'Earlier healthcare admin platform for member, benefits, and care coordination workflows.',
@@ -546,78 +848,93 @@ export const baseProjects = [
     category: 'Healthcare Operations',
     metaTitle: 'ZIP | Arthur Baduyen',
     metaDescription:
-      'ZIP case study by Arthur Baduyen covering an AI-augmented healthcare operations platform supporting multi-role access.',
-    cardImage: '/assets/work/zip-thumb.png',
+      'ZIP case study by Arthur Baduyen: a healthcare operations platform designed and built with AI agents, with the engineering rules, privacy guardrails and design system written so the agents could work safely with health data.',
+    cardImage: '/assets/work/cards/zip.jpg',
     cardAlt: 'ZIP healthcare platform preview',
     cardSummary:
-      'Healthcare platform built to align care spend with actual usage through patient engagement and care coordination.',
+      'Healthcare operations platform I designed and built with AI agents, replacing a legacy platform in about three months.',
     overview:
-      'ZIP is a healthcare operations product that helps employers align care spend with actual usage while giving members, providers, and care teams a clearer way to navigate benefits, provider selection, and care coordination across separate internal and external product surfaces.',
+      'ZIP is a healthcare operations platform that connects employers, members, care teams, providers and pharmacies in one system, so companies pay for the care their people actually use. It replaced the platform layer of an older system with two apps on one shared backend: an internal operations app for admins, advocates and adjudicators, and a mobile-first app for members and partners.',
     problem:
-      'Employers were paying for broad healthcare coverage across every employee, even when only a small share of the workforce needed care or high-cost treatment, which made the cost model feel disconnected from real usage.',
+      'Employers were paying for broad coverage across every employee, even when only a small share needed care, and the older platform spread claims, care coordination and partner updates across tools that did not talk to each other. Rebuilding it meant handling health data, eight user roles and privacy law from the first commit.',
     heroImage: '/assets/work/zip-thumb.png',
     heroAlt: 'ZIP platform design screens',
-    role: 'Lead Product Designer & Frontend Developer',
-    duration: 'N/A',
-    focus: 'Product design, UX architecture, frontend implementation, backend-aware workflow design',
+    role: 'Lead Product Designer & AI-Assisted Builder',
+    duration: 'About 3 months',
+    focus: 'Product design, engineering rules for AI agents, privacy guardrails, design system',
+    stats: [
+      { value: '~600', label: 'commits in about 3 months' },
+      { value: '~170', label: 'merge requests' },
+      { value: '193', label: 'test files' },
+      { value: '10', label: 'CI checks every merge must pass' },
+      { value: '8', label: 'user roles across two apps' },
+      { value: '7', label: 'release notes' },
+    ],
     challenge:
-      'The challenge was explaining a new healthcare model clearly while keeping internal and external experiences separated, trustworthy, and usable for sensitive decisions.',
+      'The challenge was moving fast with AI agents on a product that holds health data, where a careless shortcut is a privacy incident rather than a bug.',
     approach:
-      'Split the platform into distinct product surfaces and designed structured care journeys around benefits navigation, provider selection, and care coordination so companies could manage coverage and spend more intentionally instead of defaulting to one-size-fits-all insurance behavior.',
+      'I designed the product and built it with AI agents, and spent as much effort on the rules the agents worked inside as on the screens: a written engineering constitution, privacy and accessibility checks that block a merge, and a design system the agents had to use instead of inventing their own styles.',
     selectedWork: [
-      'Split the platform into distinct internal and external surfaces.',
-      'Designed structured workflows for benefits navigation and care journeys.',
-      'Treated the external experience as mobile-first from the start.',
+      'Split the platform into an internal operations app and a mobile-first member app on one backend.',
+      'Wrote the engineering constitution and agent rules that every AI session followed.',
+      'Turned privacy and accessibility rules into CI checks that block a merge.',
     ],
     responsibilities: [
-      'Aligned product and stakeholder input with backend rules, permissions, and healthcare workflow constraints.',
-      'Worked across product design, UX architecture, frontend implementation, and platform hardening.',
-      'Structured the product into separate internal and external surfaces with clear role boundaries.',
-      'Designed and built key journeys across onboarding, care coordination, analytics, and AI-guided care flows.',
-      'Aligned the UI with backend workflows, permissions, performance requirements, and security constraints.',
+      'Designed the product, the information architecture and both apps end to end.',
+      'Built it with AI agents, doing most of the work through them while a few developers contributed alongside.',
+      'Wrote the engineering constitution, the agent rules and the review checklist every change had to pass.',
+      'Set up the CI quality gates, including privacy and accessibility guardrails and documentation checks.',
+      'Defined the two design systems and the reference page patterns the agents had to start from.',
+      'Shaped the AI care journey and the rules for how AI may touch health data.',
     ],
     caseStudySections: [
       {
-        title: 'Responsibilities',
+        title: 'What It Does',
         items: [
-          'Aligned product and stakeholder input with backend rules, permissions, and healthcare workflow constraints.',
-          'Worked across product design, UX architecture, frontend implementation, and platform hardening.',
-          'Structured the product into separate internal and external surfaces with clear role boundaries.',
-          'Designed and built key journeys across onboarding, care coordination, analytics, and AI-guided care flows.',
-          'Aligned the UI with backend workflows, permissions, performance requirements, and security constraints.',
+          'Internal operations app for platform admins, company admins, advocates and adjudicators: companies, plans, partners, care catalog, claims, payouts and analytics.',
+          'Mobile-first app for members and partners: care journey, appointments, prescriptions, claims and messages.',
+          'One shared backend with separate sign-in and permissions for each app, so members never reach admin screens.',
         ],
       },
       {
-        title: 'Key Challenges',
+        title: 'Building with AI on Health Data',
+        body: 'ZIP was built almost entirely with AI agents. Speed was never the problem. The risk was an agent doing something reasonable that leaks health data, like logging a patient name, putting a token in browser storage or adding a field to a screen that did not need it.\n\nSo before most features existed, I wrote an engineering constitution: the rules every change had to follow, in order of priority, with security and privacy first. Every AI session read it before writing code, and anything that broke it had to be recorded as an exception with an expiry date.',
+      },
+      {
+        title: 'Rules the Agents Worked Inside',
         items: [
-          'Designing for multiple user groups with very different goals and constraints.',
-          'Separating internal and external access clearly without fragmenting the product.',
-          'Making healthcare workflows understandable for patients while preserving operational depth for admins.',
-          'Supporting a mobile-first external experience without compromising platform complexity, safety, or auditability.',
+          'A confidence gate: no change until the agent has read the relevant code and is 95% sure what to build.',
+          'Every new API endpoint declares whether it carries health data, personal data or neither, and the route policy is updated in the same change.',
+          'AI features detect health data by default and refuse to pass it on, and AI chat needs the member’s consent before any message is processed.',
+          'Protected files such as CI, deployment and the database schema cannot be changed by an agent without my approval in the same conversation.',
+          'Docs and tests ship in the same change as the behaviour, checked in CI, so the documentation never falls behind the code.',
         ],
       },
       {
-        title: 'Design Decisions',
+        title: 'Design Rules the Agents Could Not Skip',
+        body: 'AI agents will happily invent a new shade of blue or a new table layout for every page. I made that impossible rather than asking nicely.',
         items: [
-          'Split the platform into two distinct product surfaces instead of forcing every user through one app.',
-          'Treated the external experience as mobile-first from the start.',
-          'Designed the AI care journey as a structured workflow rather than a free-form chatbot.',
-          'Standardized shared interaction patterns, states, and token-driven UI foundations across the admin platform.',
-          'Treated performance, reliability, and compliance-aware design as core product requirements.',
+          'Agents look up a design token before writing any colour, shadow or spacing, and a hardcoded value is always wrong.',
+          'New admin list pages start from one of three reference pages, so every table looks and behaves the same.',
+          'The two apps keep separate design systems: Radix and Tailwind for internal desktop work, Ant Design Mobile for members, and neither may import the other.',
+          'Accessibility to WCAG AA is checked in CI, not left to review.',
         ],
+      },
+      {
+        title: 'A Structured AI Care Journey, Not a Chatbot',
+        body: 'For members, AI guides the conversation from first symptom to follow-up: intake, triage questions, care navigation, a draft care plan and daily check-ins. The system, not the AI, owns state, reminders, escalation and billing, and people stay in charge of the exceptions: providers set clinical direction, advocates handle risk and uncertainty, and adjudicators handle funding.',
       },
       {
         title: 'Impact',
         items: [
-          'Separated internal administration from patient-facing care so each audience saw a clearer product surface.',
-          'Shaped the external experience around fast mobile navigation and engagement instead of admin-style interaction.',
-          'Standardized dashboards, tables, dialogs, and management flows so the admin side felt more cohesive.',
-          'Reduced operational surprises by tightening validation, startup behavior, caching, and runtime hardening.',
-          'Strengthened sensitive workflows with clearer auth boundaries and safer route handling.',
+          'Rebuilt the platform layer of the legacy system, including company and member administration, partners, the care catalog, plans, analytics and audit logs.',
+          'Privacy requirements shipped as product features: email MFA, account lockout, consent management, field-level encryption and data access logs.',
+          'Every change passed the same gates: lint, types, tests, privacy and accessibility guardrails, and documentation checks.',
         ],
       },
     ],
     caseStudyTools: [
+      'Claude Code',
       'ChatGPT',
       'Codex',
       'React',
@@ -632,18 +949,18 @@ export const baseProjects = [
       'Zod',
       'OpenAI API',
       'Docker',
+      'GitLab CI/CD',
       'Playwright',
       'Vitest',
-      'Pino',
     ],
     outcome:
-      'The platform now gives teams a clearer separation between internal administration and member-facing care journeys, making the model easier to explain, safer to operate, and more practical to ship.',
+      'In about three months ZIP replaced most of the legacy platform layer with two clear apps and one governed backend, built with AI agents under rules that treated privacy and design consistency as requirements, not review comments.',
     builderSignal:
-      'Designed and implemented key frontend journeys while working directly with backend rules, permissions, and healthcare workflow constraints.',
+      'Designed the product and built it with AI agents, writing the engineering rules, guardrails and design system they worked inside.',
     productThinking:
       'Turned a complex care-spend model into separate product surfaces and structured flows so each audience could act without carrying the full system complexity.',
     outcomeSignal:
-      'Created a clearer, mobile-friendly care experience for members while making the admin platform more consistent and operationally reliable.',
+      'Shipped a healthcare platform quickly with AI without trading away privacy, accessibility or design consistency.',
     gallery: [
       {
         src: '/assets/work/zip/screencapture-localhost-5173-dashboard-2026-03-22-15_35_33.png',
@@ -674,9 +991,9 @@ export const baseProjects = [
         alt: 'ZIP checkbox component',
       },
     ],
-    ctaTitle: 'Need a multi-role platform designed?',
+    ctaTitle: 'Building with AI on sensitive data?',
     ctaBody:
-      'I collaborate with teams to structure complex workflows and improve healthcare software experiences.',
+      'I design products and set up the rules, guardrails and design systems that let AI agents build them safely.',
   },
   {
     slug: 'chronomedia',
@@ -685,7 +1002,7 @@ export const baseProjects = [
     metaTitle: 'Chronomedia | Arthur Baduyen',
     metaDescription:
       'Chronomedia case study by Arthur Baduyen covering a complex internal operations platform.',
-    cardImage: '/assets/work/chronomedia-thumb.png',
+    cardImage: '/assets/work/cards/chronomedia.jpg',
     cardAlt: 'Chronomedia operations platform preview',
     cardSummary:
       'Internal company management platform supporting admin and employee workflows.',
@@ -852,7 +1169,7 @@ export const baseProjects = [
     metaTitle: 'Nester | Arthur Baduyen',
     metaDescription:
       'Nester case study by Arthur Baduyen covering a multi-role real estate decision platform.',
-    cardImage: '/assets/work/nester/nester-dashboard-seller.png',
+    cardImage: '/assets/work/cards/nester.jpg',
     cardAlt: 'Nester seller dashboard platform preview',
     cardSummary:
       'Real estate platform built to reveal the true cost of homeownership.',
@@ -983,7 +1300,7 @@ export const baseProjects = [
     metaTitle: 'Harvest21 | Arthur Baduyen',
     metaDescription:
       'Harvest21 case study by Arthur Baduyen covering a missionary support platform.',
-    cardImage: '/assets/work/harvest21-thumb.png',
+    cardImage: '/assets/work/cards/harvest21.jpg',
     cardAlt: 'Harvest21 support platform preview',
     cardSummary:
       'Global platform connecting missionaries with their supporters.',
@@ -1107,7 +1424,7 @@ export const baseProjects = [
     metaTitle: 'Workrite | Arthur Baduyen',
     metaDescription:
       'Workrite case study by Arthur Baduyen covering a Lean work-observation and line-balance platform.',
-    cardImage: '/assets/work/workrite-thumb.png',
+    cardImage: '/assets/work/cards/workrite.jpg',
     cardAlt: 'Workrite process improvement platform preview',
     cardSummary:
       'Work observation and line-balance tool for Lean design and implementation projects.',
@@ -1210,7 +1527,7 @@ export const baseProjects = [
     metaTitle: 'Kidough | Arthur Baduyen',
     metaDescription:
       'Kidough case study by Arthur Baduyen covering a kids financial learning platform.',
-    cardImage: '/assets/work/kidough-thumb.png',
+    cardImage: '/assets/work/cards/kidough.jpg',
     cardAlt: 'Kidough financial platform preview',
     cardSummary:
       'Allowance app that helps kids and teens learn money habits through hands-on practice.',
@@ -1348,7 +1665,7 @@ export const baseProjects = [
     metaTitle: 'MSP Photography | Arthur Baduyen',
     metaDescription:
       'MSP Photography case study by Arthur Baduyen covering an internal admin platform.',
-    cardImage: '/assets/work/msp-thumb.png',
+    cardImage: '/assets/work/cards/msp.jpg',
     cardAlt: 'MSP Photography app preview',
     cardSummary:
       'Admin platform for large-scale photo management and logistics.',

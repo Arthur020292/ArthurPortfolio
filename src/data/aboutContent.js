@@ -13,6 +13,17 @@ export const aboutContent = {
     },
     {
       items: [
+        'Leading parallel AI developer agents',
+        'Process rules enforced in tooling',
+        'Tests first, from acceptance criteria',
+        'Architecture decision records',
+        'Release management and CI/CD',
+        'Quality and UX sign-off',
+      ],
+      title: 'AI-Assisted Delivery',
+    },
+    {
+      items: [
         'HTML, CSS, and JavaScript',
         'React and Next.js',
         'Frontend-ready design',
@@ -22,32 +33,33 @@ export const aboutContent = {
       ],
       title: 'Frontend Implementation',
     },
-    {
-      items: [
-        'AI-assisted research',
-        'Prompt-driven exploration',
-        'Rapid prototyping support',
-        'Content and system mapping',
-        'Implementation support',
-        'Faster iteration with human judgment',
-      ],
-      title: 'AI-Assisted Workflow',
-    },
   ],
   ctaBody:
-    'I work with product teams, founders, and hiring managers who need stronger UX thinking, clearer interfaces, and frontend-ready execution.',
+    'I work with product teams and founders who need clear product thinking, strong UX and a way to ship with AI without losing quality.',
   ctaTitle: 'Have a product in mind?',
   experience: [
-    'Senior Product Designer at Chromedia Far East, leading end-to-end product design across enterprise and startup software.',
-    'Freelance Product Designer delivering work from UX strategy and interface design through frontend-ready implementation.',
-    'Earlier roles across 55Knots, RFOX Labs, and digital marketing teams shaped my strength in internal tools, websites, and cross-functional product delivery.',
+    {
+      body: 'Leading product design and AI-assisted delivery of internal platforms, including CATS and Switchboard: the product decisions, the process the AI developers work inside, quality sign-off and releases.',
+      company: 'Chromedia Far East',
+      role: 'Senior Product Designer',
+    },
+    {
+      body: 'Delivering work from UX strategy and interface design through frontend-ready implementation.',
+      company: 'Independent',
+      role: 'Freelance Product Designer',
+    },
+    {
+      body: 'Shaped my strength in internal tools, websites, and cross-functional product delivery.',
+      company: '55Knots, RFOX Labs, and digital marketing teams',
+      role: 'Earlier roles',
+    },
   ],
   summary: [
-    'I’m a Senior Product Designer who works across UI, UX, and frontend to turn complex workflows into clear, user-centered product experiences.',
-    'I prototype in both code and Figma, collaborate comfortably across frontend and backend constraints, and use an AI-augmented workflow to help design, build, and ship products without losing product judgment.',
+    'I’m a senior product designer who designs products and leads the AI-assisted teams that build them, from the first decision to production.',
+    'Most recently I took Switchboard, Chromedia’s service desk, from first commit to production in about ten weeks, owning the product decisions, the process and every release. My earlier work turns complex workflows into clear interfaces across healthcare, internal tools and operations platforms.',
   ],
   supportingLine:
-    'UI/UX designer focused on frontend-ready products, user-centered design, and AI-assisted workflows.',
+    'Product designer who designs products and leads the AI-assisted teams that build them.',
   title: "Hi, I'm Arthur,\na Product Designer.",
   tools: [
     'Figma',
@@ -57,6 +69,8 @@ export const aboutContent = {
     'Tailwind',
     'Git',
     'Claude Code',
+    'GitLab CI/CD',
+    'Playwright',
     'ChatGPT',
     'Gemini',
   ],

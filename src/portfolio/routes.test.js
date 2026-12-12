@@ -1,23 +1,8 @@
 import { getProjectPath, parsePortfolioRoute } from './routes';
 
 describe('portfolio routes', () => {
-  it('resolves the projects index route', () => {
-    expect(parsePortfolioRoute('/projects/')).toEqual({
-      key: 'projects',
-      type: 'projects',
-    });
-  });
-
-  it('normalizes slashless overview routes', () => {
-    expect(parsePortfolioRoute('/projects')).toEqual({
-      key: 'projects',
-      type: 'projects',
-    });
-
-    expect(parsePortfolioRoute('/contact')).toEqual({
-      key: 'contact',
-      type: 'contact',
-    });
+  it('resolves the home route', () => {
+    expect(parsePortfolioRoute('/')).toEqual({ key: 'home', type: 'home' });
   });
 
   it('resolves a known project route', () => {
@@ -32,6 +17,11 @@ describe('portfolio routes', () => {
 
     expect(route.type).toBe('project');
     expect(route.project?.slug).toBe('zip');
+  });
+
+  it('treats unknown paths as missing', () => {
+    expect(parsePortfolioRoute('/projects/nope/').type).toBe('missing');
+    expect(parsePortfolioRoute('/whatever').type).toBe('missing');
   });
 
   it('builds project paths consistently', () => {
