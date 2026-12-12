@@ -36,6 +36,15 @@ export function ApproachPage() {
         ))}
       </div>
 
+      <p className="mt-12 rounded-xl border border-line bg-surface p-5 text-[0.95rem] leading-[1.7] text-muted">
+        The tooling, the guardrails and the failures that shaped them are easier to walk through in
+        a conversation.{' '}
+        <Link className="text-link" to="/#contact">
+          Ask me about them
+        </Link>
+        .
+      </p>
+
       <nav aria-label="Case studies" className="mt-16">
         <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-subtle uppercase">
           See it in practice
