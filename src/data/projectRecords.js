@@ -54,12 +54,12 @@ export const baseProjects = [
           'A no-code builder: admins create request types with their own forms, pipelines, approvals and priorities, then publish numbered versions.',
           'A kanban board with filters, saved views and response clocks kept on every card.',
           'Paging and escalation for urgent incidents, plus tasks, postmortems and service reports.',
-          'Confidential and anonymous reporting for sensitive concerns, seen only by the people named on them.',
+          'Confidential reporting for sensitive concerns.',
         ],
       },
       {
-        title: 'The Hardest Call: Who Sees a Confidential Report',
-        body: 'Some request types are whistleblower-grade, like reporting a colleague or a security issue, and a complaint about a colleague must never be visible to whoever handles everyday expense claims.\n\nWe first built our own access levels (Open, Confidential, Personal, Sensitive) on top of the per-role permissions in the requirements. The two systems described the same thing twice, could disagree, and admins had to understand both.\n\nAfter reviewing a mockup, I removed access levels entirely. Visibility is now just the permissions per role, plus one “Sensitive report” switch: when it is on, only the specific people named can see the ticket. No role sees it, not even super admins, and never the person the report is about. The role options stay visible but disabled, so admins can see why.\n\nWe gave up in-between levels and dropped the old settings before launch. In return there is one model, no contradictions, and a whistleblower guarantee you can explain in one sentence.',
+        title: 'The Hardest Call: One Way to Decide Who Sees a Ticket',
+        body: 'Some requests are sensitive and need tighter visibility than everyday tickets.\n\nWe first built our own access levels on top of the per-role permissions in the requirements. The two systems described the same thing twice, could disagree, and admins had to understand both.\n\nAfter reviewing a mockup, I removed the access levels entirely. Visibility now comes from role permissions alone, plus one setting for sensitive tickets. When it limits who can see a ticket, the role options stay visible but disabled, so admins can see why.\n\nWe gave up in-between levels and dropped the old settings before launch. In return there is one model, no contradictions, and a rule admins can explain in one sentence.',
       },
       {
         title: 'How I Built the AI Team',
@@ -151,32 +151,32 @@ export const baseProjects = [
     category: 'Applicant Tracking System',
     metaTitle: 'CATS | Arthur Baduyen',
     metaDescription:
-      'CATS case study by Arthur Baduyen: owning an applicant tracking system for recruiting and sales teams and running the AI-assisted team that builds it, with process rules enforced in tooling.',
+      'CATS case study by Arthur Baduyen: owning an applicant tracking system for recruiting and sales teams and running the AI-assisted team that built it, with process rules enforced in tooling.',
     cardImage: '/assets/work/cards/cats.jpg',
     cardAlt: 'CATS recruiter dashboard preview',
     cardSummary:
-      'Applicant tracking system for recruiters and sales, built by an AI-assisted team I run as product owner.',
+      'Applicant tracking system for recruiters and sales, built by an AI-assisted team I ran as product owner.',
     overview:
-      'CATS is the applicant tracking system Chromedia built for its own recruiting and sales teams. Recruiters manage jobs, applications, candidates, interviews and pre-screening in one place, and the sales side presents pooled talent to clients through endorsements. I own the product and run the AI-assisted team that builds it: I decide the scope, direct the AI developers, test changes before QA and manage every release. CATS began as Chronomedia, which had absorbed Talent Intelligence, my first AI project.',
+      'CATS is the applicant tracking system Chromedia built for its own recruiting and sales teams. Recruiters manage jobs, applications, candidates, interviews and pre-screening in one place, and the sales side presents pooled talent to clients through endorsements. I owned the product and ran the AI-assisted team that built it: I decided the scope, directed the AI developers, tested changes before QA and managed every release, then handed it over when I moved to Switchboard. CATS began as Chronomedia, which had absorbed Talent Intelligence, my first AI project.',
     problem:
       'Chromedia’s recruiting and sales teams needed one system for jobs, candidates, interviews and client endorsements, and it had to keep changing quickly without the process falling apart as more AI developers joined the work.',
     heroImage: '/assets/work/cats/cats-dashboard.jpg',
     heroAlt: 'CATS recruiter dashboard with items needing attention and candidates by position',
     role: 'Product Owner & Technical Lead',
-    duration: 'About 6 months',
+    duration: 'June to October 2026',
     focus: 'Scope, AI-assisted team, process in tooling, releases, quality',
     stats: [
-      { value: '142', label: 'architecture decision records' },
-      { value: '43', label: 'releases, July to December 2026' },
-      { value: '~2,300', label: 'commits' },
-      { value: '~850', label: 'merge requests' },
-      { value: '~590', label: 'tickets' },
-      { value: '254', label: 'API routes' },
+      { value: '135', label: 'architecture decision records' },
+      { value: '19', label: 'releases, August to October 2026' },
+      { value: '~1,950', label: 'commits' },
+      { value: '~720', label: 'merge requests' },
+      { value: '~500', label: 'tickets' },
+      { value: '211', label: 'API routes' },
     ],
     challenge:
       'Keep a live recruiting system improving every week with several AI developers working in parallel, without the process depending on anyone remembering the rules.',
     approach:
-      'I run it as product owner, engineering manager and release manager in one. I decide what is in scope and write it down, brief and sequence the AI developers, and turn every process rule into tooling that refuses the wrong move instead of a reminder someone has to remember.',
+      'I ran it as product owner, engineering manager and release manager in one. I decided what was in scope and wrote it down, briefed and sequenced the AI developers, and turned every process rule into tooling that refuses the wrong move instead of a reminder someone has to remember.',
     selectedWork: [
       'Set and recorded scope decisions so they hold, including where onboarding stops.',
       'Directed several parallel AI development sessions with claimed work and named testers.',
@@ -229,23 +229,9 @@ export const baseProjects = [
         ],
       },
       {
-        title: 'Design Principles',
-        body: 'The principles are written so each one can be answered yes or no for any screen, which is what separates them from a style guide.',
-        items: [
-          'Every view answers one question. Everything on it helps answer that question or stays hidden until someone asks.',
-          'Colour means exception: stale, overdue, failed, blocked or waiting on you. Normal states stay neutral. On a typical day, the coloured thing on screen should be the thing that needs doing.',
-          'A red dot means something for you that you have not dealt with yet, and it clears the moment you have. A dot that never clears teaches people to ignore it.',
-          'Undo over “are you sure?”. Confirmations are kept for what is destructive, irreversible or reaches people outside the system, like every email send.',
-          'No empty comparisons: a change against last period only appears when a real earlier figure exists and someone acts on the number.',
-          'Overview screens answer “what needs me today?”, with each action leading straight to where it is done, already filtered.',
-          'Every page has a loading shape, never a blank screen, and one slow part never holds up the rest.',
-          'One primary action per view, new list pages start from the canonical ones, and no colour or spacing value is written by hand when a design token should exist.',
-        ],
-      },
-      {
         title: 'Impact',
         items: [
-          'The process holds as more AI developers join the work.',
+          'The process held as more AI developers joined the work.',
           'Guardrail tests catch whole classes of problems, including issues nobody had reported yet.',
           'Permissions fail closed, so a missed case keeps data hidden instead of exposing it.',
         ],
@@ -262,7 +248,7 @@ export const baseProjects = [
       'GitLab CI/CD',
     ],
     outcome:
-      'CATS keeps shipping steady releases, with QA in front of production.',
+      'CATS kept shipping steady releases after I handed it over, with QA still in front of production.',
     gallery: [
       {
         src: '/assets/work/cats/cats-dashboard.jpg',

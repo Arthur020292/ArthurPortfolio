@@ -90,7 +90,7 @@ export const approachContent = {
       title: 'What it delivers',
       items: [
         'Switchboard went from first commit to production in about ten weeks.',
-        'CATS shipped 43 releases between July and December 2026, with QA in front of production.',
+        'CATS shipped 19 releases between August and October 2026, with QA in front of production.',
         'ZIP, a healthcare platform built with AI before I split agents into roles, replaced most of a legacy platform in about three months under privacy and accessibility checks that block a merge.',
       ],
     },

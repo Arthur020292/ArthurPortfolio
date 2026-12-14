@@ -6,7 +6,7 @@ import { PipelineDiagram } from './PipelineDiagram';
 
 const caseStudies = [
   { name: 'Switchboard', note: 'Service desk, about ten weeks to production', slug: 'switchboard' },
-  { name: 'CATS', note: 'Applicant tracking, 43 releases from July to December 2026', slug: 'cats' },
+  { name: 'CATS', note: 'Applicant tracking, 19 releases from August to October 2026', slug: 'cats' },
   { name: 'ZIP', note: 'Healthcare platform, AI agents working under privacy guardrails', slug: 'zip' },
 ];
 

@@ -3,7 +3,7 @@ export const featuredProjectSlugs = ['switchboard', 'cats', 'zip'];
 // Short proof line shown on each featured card: why it is highlighted.
 export const featuredHighlights = {
   switchboard: '10 weeks to production',
-  cats: '43 releases, July to December',
+  cats: '19 releases, August to October',
   zip: 'About 3 months, built with AI',
 };
 
