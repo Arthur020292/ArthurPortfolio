@@ -136,7 +136,7 @@ function ProjectCard({ featured = false, lead = false, project }) {
         </p>
         <p
           className={`mt-2 leading-[1.6] text-muted ${
-            lead ? 'max-w-[40rem] text-[1rem]' : featured ? 'text-[0.95rem]' : 'line-clamp-2 text-[0.88rem]'
+            lead ? 'max-w-[40rem] text-[1rem]' : featured ? 'text-[0.95rem]' : 'line-clamp-2 text-[0.88rem] max-[560px]:line-clamp-none'
           }`}
         >
           {project.cardSummary}
