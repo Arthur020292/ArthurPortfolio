@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-<style>@media (prefers-color-scheme: dark) { .bar { fill: #E8EBF1; } }</style>
-<path d="M4 27 12.6 5h5.6L9.6 27H4Z" fill="#14B8A6"/>
-<path d="M28 27 19.4 5h-5.6l8.6 22H28Z" fill="#6366F1"/>
-<path d="M13.8 5h4.4L16 10.6 13.8 5Z" fill="#2D6B99"/>
-<rect class="bar" x="11" y="18" width="10" height="4" rx="1" fill="#111827"/>
+<style>
+.design { fill: #0F766E; } .build { fill: #6366F1; } .overlap { fill: #294C76; } .bar { fill: #111827; }
+@media (prefers-color-scheme: dark) {
+  .design { fill: #2DD4BF; } .build { fill: #818CF8; } .overlap { fill: #437896; } .bar { fill: #E8EBF1; }
+}
+</style>
+<path class="design" d="M4 27 12.6 5h5.6L9.6 27H4Z"/>
+<path class="build" d="M28 27 19.4 5h-5.6l8.6 22H28Z"/>
+<path class="overlap" d="M13.8 5h4.4L16 10.6 13.8 5Z"/>
+<rect class="bar" x="11" y="18" width="10" height="4" rx="1"/>
 </svg>
