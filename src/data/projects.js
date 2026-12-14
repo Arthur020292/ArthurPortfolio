@@ -1,9 +1,5 @@
 import { baseProjects } from './projectRecords.js';
-import {
-  browseProjectOrder,
-  featuredProjectOrder,
-  portfolioProjectColors,
-} from './projectPresentation.js';
+import { browseProjectOrder, featuredHighlights, featuredProjectSlugs } from './projectPresentation.js';
 import { validateBaseProjects } from './projectValidation.js';
 
 validateBaseProjects(baseProjects);
@@ -58,7 +54,7 @@ function createScreens(project) {
 function createSeoTitle(project) {
   return (
     project.seoTitle ||
-    `${project.name} ${project.category} Case Study | Product Designer Portfolio | Arthur Baduyen`
+    `${project.name} ${project.category} Case Study | Arthur Baduyen, Product Designer`
   );
 }
 
@@ -79,10 +75,9 @@ function createSeoKeywords(project) {
         project.focus,
         project.role,
         'Product Designer portfolio',
-        'UI/UX designer portfolio',
         'product design case study',
-        'AI-assisted workflow',
-        'frontend-ready design',
+        'AI-assisted product delivery',
+        'design-led product builder',
       ]
         .filter(Boolean)
         .flatMap((entry) => String(entry).split(',').map((item) => item.trim()))
@@ -91,19 +86,14 @@ function createSeoKeywords(project) {
 }
 
 function createCaseStudySections(project) {
+  // Challenge repeats Problem, and Approach and Selected Work repeat Responsibilities.
   const defaultSections = [
-    {
-      body: project.challenge,
-      title: 'Challenge',
-    },
-    {
-      body: project.approach,
-      title: 'Approach',
-    },
-    {
-      items: project.selectedWork,
-      title: 'Selected Work',
-    },
+    ...(project.responsibilities?.length
+      ? []
+      : [
+          { body: project.approach, title: 'Approach' },
+          { items: project.selectedWork, title: 'Selected Work' },
+        ]),
     {
       body: project.outcome,
       title: 'Outcome',
@@ -125,6 +115,12 @@ function createCaseStudySections(project) {
       title: 'Outcome & Impact',
     };
   });
+
+  const hasOutcomeSection = mergedSections.some((section) => section.title.startsWith('Outcome'));
+
+  if (project.outcome && !hasOutcomeSection) {
+    mergedSections.push({ body: project.outcome, title: 'Outcome' });
+  }
 
   if (!hasProblemSection) {
     mergedSections.unshift({
@@ -153,7 +149,6 @@ function orderProjectsBySlugs(slugs, sourceProjects) {
 
 export const projects = baseProjects.map((project, index) => ({
   ...project,
-  accentColor: portfolioProjectColors[project.slug]?.color || '#ead8b2',
   caseStudySections: createCaseStudySections(project),
   caseStudyTools: project.caseStudyTools || [],
   order: index,
@@ -172,7 +167,13 @@ export function getProjectBySlug(slug) {
 }
 
 export function getFeaturedProjects() {
-  return orderProjectsBySlugs(featuredProjectOrder, projects);
+  return getBrowseProjects()
+    .filter((project) => featuredProjectSlugs.includes(project.slug))
+    .map((project) => ({ ...project, highlight: featuredHighlights[project.slug] }));
+}
+
+export function getMoreProjects() {
+  return getBrowseProjects().filter((project) => !featuredProjectSlugs.includes(project.slug));
 }
 
 export function getBrowseProjects() {

@@ -11,9 +11,10 @@ React + Tailwind portfolio site for Arthur Baduyen.
 
 ## Project Structure
 
-- `src/App.jsx` - app shell, routes, and page UI
-- `src/data.js` - project content and metadata
-- `src/styles.css` - Tailwind import plus app-level styles
+- `src/App.jsx` - app shell and routes (single-page home plus one page per case study)
+- `src/components/site/` - header, home sections, case study page, contact form
+- `src/data/` - project content and about content
+- `src/styles.css` - Tailwind import, light/dark theme tokens, base styles
 - `public/assets/` - images and PDFs served by Vite
 
 ## Development
@@ -57,8 +58,8 @@ Use these settings in the Cloudflare Pages dashboard:
 
 ### SPA routing
 
-The app uses React Router, so client-side routes like `/design2` and `/design2/contact`
-need to resolve to `index.html` on direct visits. That is already configured via:
+The app uses React Router. Case study routes like `/projects/zip/` are prerendered, and old
+routes (`/projects/`, `/contact/`, `/design2/...`) redirect to the matching home page section via:
 
 - `public/_redirects`
 

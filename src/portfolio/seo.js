@@ -1,12 +1,12 @@
 import { projects } from '../data.js';
+import { approachContent } from '../data/approachContent.js';
 import {
   CONTACT_EMAIL,
   DEFAULT_META_DESCRIPTION,
+  APPROACH_PATH,
   DEFAULT_SOCIAL_IMAGE_PATH,
   LINKEDIN_URL,
-  PORTFOLIO_CONTACT_PATH,
   PORTFOLIO_HOME_PATH,
-  PORTFOLIO_PROJECTS_PATH,
   SITE_NAME,
 } from './constants.js';
 import { getProjectPath } from './routes.js';
@@ -17,7 +17,7 @@ const NOT_FOUND_ROBOTS = 'noindex,follow';
 function buildProjectSeoTitle(project) {
   return (
     project.seoTitle ||
-    `${project.name} ${project.category} Case Study | Product Designer Portfolio | Arthur Baduyen`
+    `${project.name} ${project.category} Case Study | Arthur Baduyen, Product Designer`
   );
 }
 
@@ -76,44 +76,23 @@ export function getPortfolioPageMeta(route) {
     };
   }
 
-  if (route?.type === 'contact') {
+  if (route?.type === 'approach') {
     return {
-      description:
-        'Contact Arthur Baduyen for product design, UI/UX design, frontend-ready collaboration, and AI-assisted product workflows.',
+      description: approachContent.metaDescription,
       imagePath: DEFAULT_SOCIAL_IMAGE_PATH,
-      ogType: 'website',
-      pageType: 'ContactPage',
-      path: PORTFOLIO_CONTACT_PATH,
+      ogType: 'article',
+      pageType: 'WebPage',
+      path: APPROACH_PATH,
       robots: DEFAULT_ROBOTS,
-      title: 'Contact Arthur Baduyen | Product Designer',
-      type: 'website',
-    };
-  }
-
-  if (route?.type === 'projects') {
-    return {
-      description:
-        'Browse product design and UI/UX case studies by Arthur Baduyen across healthcare, internal tools, design systems, and service platforms.',
-      imagePath: DEFAULT_SOCIAL_IMAGE_PATH,
-      itemList: projects.map((project) => ({
-        description: buildProjectSeoDescription(project),
-        image: project.socialImage || project.cardImage || project.heroImage,
-        name: project.seoTitle || buildProjectSeoTitle(project),
-        slug: project.slug,
-      })),
-      ogType: 'website',
-      path: PORTFOLIO_PROJECTS_PATH,
-      robots: DEFAULT_ROBOTS,
-      schemaType: 'CollectionPage',
-      title: 'Product Design Case Studies | Arthur Baduyen',
-      type: 'website',
+      title: 'How I Build Products with AI | Arthur Baduyen',
+      type: 'article',
     };
   }
 
   if (route?.type === 'missing') {
     return {
       description:
-        'The page you requested could not be found. Browse Arthur Baduyen’s UI/UX designer portfolio and case studies instead.',
+        'The page you requested could not be found. Browse Arthur Baduyen’s product design portfolio and case studies instead.',
       imagePath: DEFAULT_SOCIAL_IMAGE_PATH,
       ogType: 'website',
       pageType: 'WebPage',
@@ -127,11 +106,15 @@ export function getPortfolioPageMeta(route) {
   return {
     description: DEFAULT_META_DESCRIPTION,
     imagePath: DEFAULT_SOCIAL_IMAGE_PATH,
+    itemList: projects.map((project) => ({
+      name: buildProjectSeoTitle(project),
+      slug: project.slug,
+    })),
     ogType: 'website',
     pageType: 'ProfilePage',
     path: PORTFOLIO_HOME_PATH,
     robots: DEFAULT_ROBOTS,
-    title: 'Arthur Baduyen | Product Designer Portfolio',
+    title: 'Arthur Baduyen | Product Designer Who Builds with AI',
     type: 'website',
   };
 }
@@ -145,7 +128,7 @@ export function buildPortfolioStructuredData(meta, siteUrl) {
     '@id': `${websiteUrl}#person`,
     '@type': 'Person',
     email: CONTACT_EMAIL,
-    jobTitle: 'Product Designer',
+    jobTitle: 'Senior Product Designer',
     name: SITE_NAME,
     sameAs: [LINKEDIN_URL],
     url: resolvedSiteUrl || canonicalUrl || meta.path,
@@ -184,35 +167,19 @@ export function buildPortfolioStructuredData(meta, siteUrl) {
     };
   }
 
-  if (meta.schemaType === 'CollectionPage') {
-    return {
-      '@context': 'https://schema.org',
-      '@graph': [
-        personNode,
-        websiteNode,
-        {
-          '@id': `${canonicalUrl}#collection`,
-          '@type': 'CollectionPage',
-          description: meta.description,
-          image: imageUrl || meta.imagePath,
-          isPartOf: {
-            '@id': websiteNode['@id'],
-          },
-          mainEntity: {
-            '@type': 'ItemList',
-            itemListElement: (meta.itemList || []).map((item, index) => ({
-              '@type': 'ListItem',
-              name: item.name,
-              position: index + 1,
-              url: toAbsoluteUrl(getProjectPath(item.slug), siteUrl),
-            })),
-          },
-          name: meta.title,
-          url: canonicalUrl || meta.path,
-        },
-      ],
-    };
-  }
+  const caseStudyList = meta.itemList?.length
+    ? {
+        '@id': `${canonicalUrl}#work`,
+        '@type': 'ItemList',
+        itemListElement: meta.itemList.map((item, index) => ({
+          '@type': 'ListItem',
+          name: item.name,
+          position: index + 1,
+          url: toAbsoluteUrl(getProjectPath(item.slug), siteUrl),
+        })),
+        name: 'Selected work',
+      }
+    : null;
 
   return {
     '@context': 'https://schema.org',
@@ -235,6 +202,7 @@ export function buildPortfolioStructuredData(meta, siteUrl) {
         name: meta.title,
         url: canonicalUrl || meta.path,
       },
+      ...(caseStudyList ? [caseStudyList] : []),
     ],
   };
 }
