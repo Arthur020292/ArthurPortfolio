@@ -62,7 +62,7 @@ export const aboutContent = {
     proof: [
       { label: 'from first commit to production', value: '10 weeks' },
       { label: 'CATS releases, July to December', value: '43' },
-      { label: 'platforms built with AI teams', value: '3' },
+      { label: 'products built with AI teams', value: '5' },
     ],
   },
   supportingLine:

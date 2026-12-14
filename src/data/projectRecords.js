@@ -157,7 +157,7 @@ export const baseProjects = [
     cardSummary:
       'Applicant tracking system for recruiters and sales, built by an AI-assisted team I run as product owner.',
     overview:
-      'CATS is the applicant tracking system Chromedia built for its own recruiting and sales teams. Recruiters manage jobs, applications, candidates, interviews and pre-screening in one place, and the sales side presents pooled talent to clients through endorsements. I own the product and run the AI-assisted team that builds it: I decide the scope, direct the AI developers, test changes before QA and manage every release.',
+      'CATS is the applicant tracking system Chromedia built for its own recruiting and sales teams. Recruiters manage jobs, applications, candidates, interviews and pre-screening in one place, and the sales side presents pooled talent to clients through endorsements. I own the product and run the AI-assisted team that builds it: I decide the scope, direct the AI developers, test changes before QA and manage every release. CATS began as Chronomedia, which had absorbed Talent Intelligence, my first AI project.',
     problem:
       'Chromedia’s recruiting and sales teams needed one system for jobs, candidates, interviews and client endorsements, and it had to keep changing quickly without the process falling apart as more AI developers joined the work.',
     heroImage: '/assets/work/cats/cats-dashboard.jpg',
@@ -301,7 +301,7 @@ export const baseProjects = [
     cardSummary:
       'Healthcare website redesign focused on clarity, trust, and conversion flow.',
     overview:
-      'A website redesign for Medical Review Institute of America focused on making services easier to understand, strengthening trust signals, and improving how prospective clients move through the site.',
+      'I redesigned the website for Medical Review Institute of America so prospective clients could understand its services, trust it and get in touch.',
     problem:
       'Prospective clients needed a faster way to understand the service offering and trust the organization enough to reach out.',
     heroImage: '/assets/work/mrioa.jpg',
@@ -319,13 +319,12 @@ export const baseProjects = [
       'Implemented Google Analytics, Facebook Pixel, and Pardot tracking.',
     ],
     responsibilities: [
-      'Aligned stakeholder input with the site structure, service clarity, and conversion goals.',
-      'Organized the information architecture around the questions prospective clients needed answered first.',
-      'Designed responsive service, resource, and contact experiences that supported trust and lead generation.',
+      'Rebuilt the site structure around the questions prospective clients ask first.',
+      'Designed the responsive service, resource and contact pages.',
       'Connected Salesforce and the website through Zapier, and set up Google Analytics, Facebook Pixel, and Pardot tracking.',
     ],
     outcome:
-      'The site became easier to scan and trust, which helped prospective clients understand the service offering faster and gave the team clearer insight into conversion behavior.',
+      'Services are easier to scan, and with tracking connected to Salesforce, the team can see how visitors turn into leads.',
     gallery: [
       {
         src: '/assets/work/mrioa/mrioa-desktop-01.png',
@@ -374,7 +373,7 @@ export const baseProjects = [
     cardSummary:
       'B2B website and workflow experience for simplifying contract risk and guided deal processing.',
     overview:
-      'ContractsRx pairs a marketing website with a practical workflow layer so enterprise buyers can understand contract risk, explore solution modules, and move into a structured AI-assisted process.',
+      'ContractsRx is a marketing website joined to an AI-assisted workflow tool. I designed both, so enterprise buyers could understand contract risk on the site and then process deals in the tool.',
     problem:
       'Enterprise buyers needed a clearer way to understand contract risk before entering the workflow.',
     heroImage: '/assets/work/contractsrx/contractsrx-solution.png',
@@ -392,13 +391,12 @@ export const baseProjects = [
       'Created the AI batch-processing and deal-management screens for the workflow layer.',
     ],
     responsibilities: [
-      'Aligned stakeholder input with contract-risk messaging and enterprise buyer needs.',
-      'Structured the site and workflow around a clear problem, solution, proof, and action sequence.',
+      'Ordered the site as problem, solution and proof, followed by one clear next step.',
       'Designed responsive marketing pages, mobile states, and the AI batch-processing and deal-management screens.',
-      'Connected the marketing site to the deal-processing experience so buyers could move forward without losing context.',
+      'Linked the site into the deal-processing tool so buyers kept their context when they moved across.',
     ],
     outcome:
-      'The site now guides buyers from first understanding the risk problem into a more structured workflow experience without dropping credibility.',
+      'Buyers move from reading about contract risk to processing deals in one continuous path.',
     gallery: [
       {
         src: '/assets/work/contractsrx/contractsrx-problem.png',
@@ -438,76 +436,201 @@ export const baseProjects = [
   {
     slug: 'chromedia',
     name: 'Chromedia',
-    category: 'Agency Website',
+    category: 'Company Website',
     metaTitle: 'Chromedia | Arthur Baduyen',
     metaDescription:
-      'Chromedia case study by Arthur Baduyen covering an agency website and visual system for digital product engineering services.',
+      'Chromedia website case study by Arthur Baduyen: a rebuilt company site with AI-generated, hand-painted retro-futurist art and an in-page editor the team publishes from.',
     cardImage: '/assets/work/cards/chromedia.jpg',
-    cardAlt: 'Chromedia agency website design preview',
+    cardAlt: 'Chromedia website with a retro-futurist hero illustration',
     cardSummary:
-      'Agency site and visual system built to present complex digital services clearly on Chromedia.',
+      'Chromedia’s rebuilt website, with AI-generated retro-futurist art and an in-page editor the team publishes from.',
     overview:
-      'Chromedia is a website and supporting visual system for a digital product engineering agency, built to make its service offering feel more modern, credible, and easy to navigate.',
+      'Chromedia rebuilt its website around a new message, human-led and AI-driven engineering, and a new look: hand-painted, jet-age illustration made with AI image generation. I started the rebuild from the first commit, wrote the art direction every generated image follows, and built the platform behind the site, from the in-page editor to the release process.',
     websiteUrl: 'https://chromedia.com/',
     problem:
-      'The agency needed a clearer way to present technical services to prospective clients.',
-    heroImage: '/assets/work/chromedia.jpg',
-    heroAlt: 'Chromedia agency website redesign screens',
-    role: 'Product Designer',
-    duration: '3 months',
-    focus: 'Website design, information architecture, responsive storytelling',
+      'Chromedia repositioned itself around human-led, AI-driven engineering. The website had to show that at a glance, and the team needed to update it without waiting on a developer.',
+    heroImage: '/assets/work/chromedia/chromedia-2026-what-we-do.jpg',
+    heroAlt: 'Chromedia What We Do page with a retro-futurist illustration of two people and a robot',
+    role: 'Product Designer & Technical Lead',
+    duration: 'April to September 2026',
+    focus: 'AI art direction, site rebuild, in-page editing, release process',
     challenge:
-      'The site had to present technical capabilities with more clarity while still feeling approachable and visually differentiated from a standard agency template.',
+      'Make AI-generated art look like one deliberate visual language, and let the team edit the site without putting the live site at risk.',
     approach:
-      'I designed the website structure and interface system, collaborated on visual assets, and translated service-heavy content into a more engaging narrative experience.',
+      'I wrote the art direction before generating at scale, and kept editing on a separate site with a reviewed step to production.',
     selectedWork: [
-      'Designed page layouts and information architecture.',
-      'Collaborated on vectors and interface assets.',
-      'Supported motion design using After Effects and Lottie.',
+      'Wrote the AI art direction.',
+      'Built the in-page editor and publishing flow.',
+      'Set up the release process.',
     ],
     responsibilities: [
-      'Synthesized product and stakeholder input to align the agency story with client expectations.',
-      'Structured the site and visual system around service clarity, credibility, and approachability.',
-      'Designed responsive layouts that could carry technical messaging without feeling heavy.',
-      'Collaborated on vectors, interface assets, and motion design in After Effects and Lottie.',
+      'Started the rebuild from the first commit and set up the pipeline from staging to production.',
+      'Wrote the art direction every AI-generated illustration follows: one visual language, and a metaphor that carries each page’s message.',
+      'Generated and refined illustrations myself, including repainting a set of spot illustrations so they read as hand-painted rather than 3D.',
+      'Built the in-page editor: the team edits copy on the page, autosaves drafts and publishes, with a reviewed step before anything reaches production.',
+      'Built the admin console for who can edit, and the release log that records each version.',
+      'Worked on accessibility and SEO across the site.',
     ],
-    outcome:
-      'The agency could present technical services in a way that felt more credible, easier to scan, and more memorable for prospects.',
+    caseStudySections: [
+      {
+        title: 'Art Direction for AI Images',
+        body: 'AI image tools will give you a different style every time you ask. So before generating at scale, I wrote down the rules every main illustration has to follow, for any person or AI making one.',
+        items: [
+          'Metaphor first: with the headline removed, the image should still say what the page is about.',
+          'Human-led, AI-driven in every scene: the person directs and the robot executes, never the other way round.',
+          'A hand-painted, mid-century print finish with visible paper grain. Never glossy 3D or clean flat vector.',
+          'Warm neutrals carry the scene, teal is only an accent, and exactly one burnt-orange element is the focal point.',
+          'A diverse cast in active, purposeful poses, never the stock-photo gaze.',
+        ],
+      },
+      {
+        title: 'A Decision: Production Has No Database',
+        body: 'Staging has the database and the in-page editor, so the team changes copy and images there themselves and sees the result straight away. Production has no database at all. Deploying turns what is on staging into static files, and that export is reviewed as a diff before it goes live.\n\nWe split it this way so editing stays easy and the public site stays small: no database or editor on production to attack or keep running, a rollback restores content along with code, and nothing goes public without someone reading it first.',
+      },
+      {
+        title: 'Impact',
+        items: [
+          'Illustrations made months apart still look like one site, because they follow one written art direction.',
+        ],
+      },
+    ],
+    caseStudyTools: [
+      'Claude Code',
+      'Codex',
+      'gpt-image',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Payload CMS',
+      'PostgreSQL',
+      'GitLab CI/CD',
+    ],
+    outcome: 'The rebuilt site is live and still runs on this staging-to-static setup.',
     gallery: [
       {
-        src: '/assets/work/chromedia/chromedia-desktop-01.png',
-        alt: 'Chromedia homepage hero and staff augmentation section',
-        display: 'longform',
-      },
-      {
-        src: '/assets/work/chromedia/chromedia-desktop-05.png',
-        alt: 'Chromedia culture and innovation content section',
-        display: 'longform',
-      },
-      {
-        src: '/assets/work/chromedia/chromedia-desktop-06.png',
-        alt: 'Chromedia service capability comparison section',
-        display: 'longform',
-      },
-      {
-        src: '/assets/work/chromedia/chromedia-desktop-08.png',
-        alt: 'Chromedia tools and remote-team messaging section',
-        display: 'longform',
-      },
-      {
-        src: '/assets/work/chromedia/chromedia-mobile-homepage.png',
-        alt: 'Chromedia mobile homepage',
+        src: '/assets/work/chromedia/chromedia-2026-what-we-do.jpg',
+        alt: 'Chromedia What We Do hero: two people and a robot reading a plan together',
         display: 'screen',
       },
       {
-        src: '/assets/work/chromedia/chromedia-mobile-04.png',
-        alt: 'Chromedia mobile service capability section',
+        src: '/assets/work/chromedia/chromedia-2026-production-ready.jpg',
+        alt: 'Chromedia section on the path to production-ready software, with an illustrated engineer',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/chromedia/chromedia-2026-solutions.jpg',
+        alt: 'Chromedia solutions grid with eight retro-futurist illustrations',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/chromedia/chromedia-2026-who-to-hire.jpg',
+        alt: 'Chromedia comparison of a vibe coder, an internal team and a professional team',
         display: 'screen',
       },
     ],
-    ctaTitle: 'Need a sharper product or service story?',
-    ctaBody:
-      'I work on websites that bring structure to complex offerings without losing warmth or clarity.',
+    ctaTitle: 'Need a site with a point of view?',
+    ctaBody: 'I design and build websites that say one thing clearly and are easy for the team to keep current.',
+  },
+  {
+    slug: 'carereview',
+    name: 'CareReview',
+    category: 'Healthcare Company Website',
+    metaTitle: 'CareReview | Arthur Baduyen',
+    metaDescription:
+      'CareReview website case study by Arthur Baduyen: a healthcare review company’s site rebuilt and launched in about three weeks, with an in-page editor the client uses.',
+    cardImage: '/assets/work/cards/carereview.jpg',
+    cardAlt: 'CareReview website homepage',
+    cardSummary:
+      'Website for an independent medical review company, with an in-page editor the client uses for their own copy.',
+    overview:
+      'CareReview is an independent medical review company that works with health plans, pharmacy benefit managers and employers. I led its new website from the first commit: I rebuilt the site, set up the content system and the in-page editor the client uses, and took it to launch. After launch I handed it to another designer-developer and moved to a new project.',
+    websiteUrl: 'https://www.carereview.com/',
+    problem:
+      'CareReview needed its website rebuilt on a modern stack without losing a page, and its team wanted to change their own copy without asking a developer.',
+    heroImage: '/assets/work/carereview/carereview-home.jpg',
+    heroAlt: 'CareReview homepage hero',
+    role: 'Project Lead & Developer',
+    duration: 'About 3 weeks to launch',
+    focus: 'Site rebuild, content system, in-page editing, launch',
+    challenge:
+      'Rebuild a live site without losing content, and give the client an editor that cannot break it.',
+    approach:
+      'I matched the existing site first, moved content into one store, and kept publishing behind a reviewed step.',
+    selectedWork: [
+      'Rebuilt the existing site page for page.',
+      'Built the in-page editor.',
+      'Took the site to launch.',
+    ],
+    responsibilities: [
+      'Started the project and rebuilt the existing site page for page on a modern stack, so nothing was lost before any redesign.',
+      'Moved all page content into a database and built the in-page editor the client uses.',
+      'Set the rule for what the client edits (copy they can see) and what stays with developers (navigation, links, images, alt text), so an edit cannot break the site.',
+      'Built the production pipeline and the publish step: content reaches the live site only through an export someone reviews.',
+      'Handed the project to another designer-developer after launch, with the decisions written down where they would find them.',
+    ],
+    caseStudySections: [
+      {
+        title: 'What It Does',
+        items: [
+          'Solution, audience, resource and news pages for a company that reviews medical, pharmacy, disability and workers’ compensation cases.',
+          'An editor that works on the page itself, with sign-in and roles for who may edit.',
+          'A reviewed publish step from the editing site to the live site.',
+        ],
+      },
+      {
+        title: 'The Hardest Call: One Place for Content',
+        body: 'At first, page copy lived in two places: files in the code and rows in the database. Two places to edit means they drift, and a change made in one never shows up in the other. It cost most of a day before the switch.\n\nI made the database the only content store, moved everything across in one step, and deleted the sync script the same day, so nobody could keep both alive. The files that remain are only what production is built from, written by a reviewed export.',
+      },
+      {
+        title: 'Impact',
+        items: [
+          'The client changes their own copy on the page, without a developer.',
+          'The site kept shipping after my hand-off, because the decisions were written down where the next developer would find them.',
+        ],
+      },
+    ],
+    caseStudyTools: [
+      'Claude Code',
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Payload CMS',
+      'PostgreSQL',
+      'GitLab CI/CD',
+    ],
+    outcome: 'The new site went live on CareReview’s domain in September 2026.',
+    gallery: [
+      {
+        src: '/assets/work/carereview/carereview-home.jpg',
+        alt: 'CareReview homepage hero with three calls to action',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/carereview/carereview-lines-of-business.jpg',
+        alt: 'CareReview lines of business grid',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/carereview/carereview-who-we-serve.jpg',
+        alt: 'CareReview commitment badges and who-we-serve cards',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/carereview/carereview-health-review.jpg',
+        alt: 'CareReview health review page with core review services',
+        display: 'screen',
+      },
+      {
+        src: '/assets/work/carereview/carereview-mobile-home.jpg',
+        alt: 'CareReview homepage on a phone',
+        display: 'screen',
+      },
+    ],
+    ctaTitle: 'Need a site your team can edit safely?',
+    ctaBody: 'I build websites where the client owns their copy and the live site stays protected.',
   },
   {
     slug: 'portlandpedalpower',
@@ -521,7 +644,7 @@ export const baseProjects = [
     cardSummary:
       'Internal order management platform for a sustainable Portland catering and delivery business.',
     overview:
-      'Portland Pedal Power combined a public service website with internal operations tooling, so the experience had to connect marketing clarity with day-to-day order management.',
+      'Portland Pedal Power is a sustainable catering and delivery business in Portland. I designed and helped build its internal order platform, and worked on the public website so it matched how the business actually runs.',
     websiteUrl: 'https://www.portlandpedalpower.com/',
     problem:
       'The team needed a dependable internal platform to manage orders, menus, customers, restaurant partners, and invoices while the public site kept the service story clear.',
@@ -540,13 +663,13 @@ export const baseProjects = [
       'Strengthened the connection between the marketing site and the back-office workflow.',
     ],
     responsibilities: [
-      'Synthesized business and operational input into the internal platform requirements and supporting website story.',
+      'Turned the business’s operational needs into requirements for the internal platform.',
       'Designed and refined the order, menu, customer, restaurant, and invoice workflows.',
-      'Contributed to the public site where needed so the marketing story matched the operational reality.',
+      'Worked on the public site so what it promised matched what operations could deliver.',
       'Helped connect the customer-facing site with the team’s day-to-day workflow.',
     ],
     outcome:
-      'The team got a more dependable platform for daily operations, and the public site told the service story with clearer positioning.',
+      'The team runs daily operations from one internal platform, and the public site describes the service as it actually runs.',
     builderSignal:
       'Designed and implemented frontend-ready workflows across the website and ops platform so the public story and internal tools stayed aligned.',
     productThinking:
@@ -581,14 +704,14 @@ export const baseProjects = [
     cardSummary:
       'Talent operations platform for candidate profiles, skills taxonomy, and secure client sharing.',
     overview:
-      'Chromedia Talent Intelligence is an admin-led platform for managing candidate profiles, maintaining a reusable skills taxonomy, and sharing shortlisted talent with clients through secure expiring links. It connects backoffice workflows with tokenized candidate and client experiences, turning fragmented profile data into a structured, auditable system.',
+      'Chromedia Talent Intelligence is where recruiters manage candidate profiles and a shared skills taxonomy, and share shortlisted candidates with clients through expiring links. I led its design across the admin, candidate and client experiences. It was my first AI project, and it was later absorbed into Chronomedia, which became CATS.',
     problem:
       'Recruiters, candidates, and clients needed one system for talent data without fragmenting the workflows.',
     heroImage: '/assets/work/cti/Employee Profile - Employee.png',
     heroAlt: 'Talent Intelligence candidate profile screen',
     role: 'Lead Product Designer',
     duration: 'N/A',
-    focus: 'Product strategy, information architecture, role-based workflows, frontend-ready design',
+    focus: 'Product strategy, information architecture, role-based workflows, developer handoff',
     challenge:
       'The platform had to balance a data-heavy admin experience with secure, lightweight external journeys outside the standard authenticated application shell.',
     approach:
@@ -599,7 +722,6 @@ export const baseProjects = [
       'Collaborated on resilient loading, empty, error, and retry states across operational flows.',
     ],
     responsibilities: [
-      'Synthesized stakeholder and user input to align candidate, client, and admin workflows with business goals and product constraints.',
       'Defined the information architecture and role-based navigation across admin, candidate, client, and authentication flows.',
       'Designed the dashboard, candidate management, profile editor, skills taxonomy, shared profiles, and audit log experiences.',
       'Simplified dense tables and form-heavy workflows with filters, deep links, reusable components, and progressive disclosure.',
@@ -611,7 +733,6 @@ export const baseProjects = [
       {
         title: 'Responsibilities',
         items: [
-          'Synthesized stakeholder and user input to align candidate, client, and admin workflows with business goals and product constraints.',
           'Defined the information architecture and role-based navigation across admin, candidate, client, and authentication flows.',
           'Designed the dashboard, candidate management, profile editor, skills taxonomy, shared profiles, and audit log experiences.',
           'Simplified dense tables and form-heavy workflows with filters, deep links, reusable components, and progressive disclosure.',
@@ -707,9 +828,9 @@ export const baseProjects = [
     cardImage: '/assets/work/cards/nlrp.jpg',
     cardAlt: 'NLRP warehouse mobile app preview',
     cardSummary:
-      'Mobile warehouse UX for faster barcode-driven workflows in real conditions.',
+      'Android app that moved warehouse barcode tasks off laptops and paper.',
     overview:
-      'A warehouse workflow app designed to reduce manual work and speed up barcode-based tasks for teams operating in fast, real-world conditions.',
+      'NLRP is an Android app for warehouse staff. I designed the scanning flows that let them handle barcode tasks on the floor instead of at a laptop or on paper.',
     websiteUrl: 'https://www.nlrp.com/',
     problem:
       'Warehouse staff were losing time handling barcode-driven tasks on laptops or by writing things down manually.',
@@ -728,13 +849,13 @@ export const baseProjects = [
       'Improved accessibility through larger type and stronger navigation cues.',
     ],
     responsibilities: [
-      'Mapped workflow input to how warehouse teams actually scan and move through tasks.',
+      'Mapped how warehouse teams actually scan and move through their tasks.',
       'Mapped scanning of boxes, containers, and locations into mobile-first Android flows that work directly in the field.',
       'Tested lo-fi and hi-fi concepts for the highest-friction inventory actions.',
       'Refined readability for bright warehouse environments and fast-paced use, with larger type and stronger navigation cues.',
     ],
     outcome:
-      'Workers could complete barcode-driven tasks directly in the field with less friction and faster execution.',
+      'Workers handle barcode tasks on the floor with a phone, instead of walking back to a laptop or writing things down.',
     gallery: [
       {
         src: '/assets/work/nlrp-final.png',
@@ -763,16 +884,16 @@ export const baseProjects = [
     cardImage: '/assets/work/cards/spokehealth.jpg',
     cardAlt: 'SpokeHealth web admin platform preview',
     cardSummary:
-      'Earlier healthcare admin platform for member, benefits, and care coordination workflows.',
+      'Healthcare admin platform for member, benefits and care coordination work, designed over three years.',
     overview:
-      'SpokeHealth was an earlier healthcare administration platform that helped teams manage member, benefits, and care coordination workflows. I worked mostly as a UI/UX designer, with a few minor frontend tasks along the way.',
+      'SpokeHealth was a healthcare administration platform for managing members, benefits and care coordination. Over three years I designed its workflows release after release, from research and wireframes to the reusable patterns the product was built on, and picked up frontend tasks when the team needed them.',
     problem:
       'Healthcare teams needed a clearer way to manage member, benefits, and care coordination work without bouncing between disconnected screens and handoffs.',
     heroImage: '/assets/work/spokehealth.png',
     heroAlt: 'SpokeHealth admin platform design screens',
     role: 'Product Designer',
     duration: '3 years',
-    focus: 'Product UX, workflow design, research, handoff collaboration, minor frontend support',
+    focus: 'Product UX, workflow design, research, design patterns, frontend support',
     challenge:
       'The challenge was organizing a dense healthcare workflow so admins could move between member, benefits, and care tasks without losing context.',
     approach:
@@ -783,13 +904,12 @@ export const baseProjects = [
       'Handled small frontend tasks and design handoff support as needed.',
     ],
     responsibilities: [
-      'Synthesized product and stakeholder input to keep the UI/UX direction aligned with member, benefits, and care workflow goals.',
-      'Supported research, IA, wireframes, and prototyping across multiple releases.',
+      'Worked on research, information architecture, wireframes and prototypes across many releases.',
       'Built reusable design patterns and shared assets that could scale with the platform.',
-      'Handled minor frontend tasks when needed and collaborated closely with developers to protect handoff quality.',
+      'Worked closely with developers through handoff, and took on frontend tasks when needed.',
     ],
     outcome:
-      'The project established a clearer healthcare operations foundation and reusable design patterns that carried forward into later healthcare work.',
+      'The patterns from SpokeHealth became the foundation I built on in later healthcare work.',
     gallery: [
       {
         src: '/assets/work/spokehealth/admin-members.lists.png',
@@ -991,7 +1111,7 @@ export const baseProjects = [
     cardSummary:
       'Internal company management platform supporting admin and employee workflows.',
     overview:
-      'Chronomedia is an internal operations platform for time logging, employee management, payroll, reimbursements, invoicing, leave, rate cards, and reporting.',
+      'Chronomedia is the internal platform where a company runs time logging, payroll, reimbursements, invoicing, leave and reporting. I designed it end to end and helped build the frontend. It later absorbed Talent Intelligence and became CATS.',
     problem:
       'Core operations were spread across Jira, Confluence, spreadsheets, and third-party tools, which made payroll, reimbursements, leave, invoicing, and time tracking slow, inconsistent, and hard to trust.',
     heroImage: '/assets/work/chronomedia-thumb.png',
@@ -1009,7 +1129,6 @@ export const baseProjects = [
       'Built employee management, rate cards, and reporting tools for admins.',
     ],
     responsibilities: [
-      'Synthesized stakeholder and user input to align each workflow with business rules and team needs.',
       'Led the overall product design from discovery to delivery.',
       'Conducted stakeholder and user interviews to gather requirements and validate workflows.',
       'Designed the full product UI, UX, and design system.',
@@ -1024,7 +1143,6 @@ export const baseProjects = [
       {
         title: 'Responsibilities',
         items: [
-          'Synthesized stakeholder and user input to align each workflow with business rules and team needs.',
           'Led the overall product design from discovery to delivery.',
           'Conducted stakeholder and user interviews to gather requirements and validate workflows.',
           'Designed the full product UI, UX, and design system.',
@@ -1157,7 +1275,7 @@ export const baseProjects = [
     cardSummary:
       'Real estate platform built to reveal the true cost of homeownership.',
     overview:
-      'Nester is a real estate platform that helps buyers, sellers, and homeowners understand the true cost of ownership through reports, comparisons, and maintenance planning.',
+      'Nester is a real estate platform that shows buyers, sellers and homeowners the true cost of owning a home, through reports, comparisons and maintenance planning. I led its UI and UX design.',
     websiteUrl: 'https://nester.app/',
     problem:
       'Homebuyers and homeowners lacked a transparent way to see the real cost of a house before and after purchase, making it hard to compare homes, plan maintenance, and avoid surprise repairs.',
@@ -1176,23 +1294,17 @@ export const baseProjects = [
       'Created a comprehensive and scalable design system.',
     ],
     responsibilities: [
-      'Aligned stakeholder input with property workflows and the needs of buyers, sellers, and realtors.',
-      'Led the overall UI and UX design for the platform.',
       'Designed the landing page, product interface, and complete multi-role user flows.',
       'Created a scalable design system for consistent UI across the product.',
       'Designed report generation flows and report output experiences.',
-      'Built prototypes to validate UX decisions and align stakeholders.',
     ],
     caseStudySections: [
       {
         title: 'Responsibilities',
         items: [
-          'Aligned stakeholder input with property workflows and the needs of buyers, sellers, and realtors.',
-          'Led the overall UI and UX design for the platform.',
           'Designed the landing page, product interface, and complete multi-role user flows.',
           'Created a scalable design system for consistent UI across the product.',
           'Designed report generation flows and report output experiences.',
-          'Built prototypes to validate UX decisions and align stakeholders.',
         ],
       },
       {
@@ -1279,7 +1391,7 @@ export const baseProjects = [
     cardSummary:
       'Global platform connecting missionaries with their supporters.',
     overview:
-      'Harvest21 is a platform designed to help missionaries share their mission work, progress updates, and receive financial support globally.',
+      'Harvest21 helps missionaries share their work and updates and receive support from people around the world. I led its design.',
     websiteUrl: 'https://info.harvest21.com/',
     problem:
       'Missionaries lacked a centralized platform that let them share their work, build visibility with potential supporters, and receive financial support in a way that felt trustworthy and easy to use. Existing solutions were fragmented, unintuitive, or not designed around missionary needs.',
@@ -1298,7 +1410,6 @@ export const baseProjects = [
       'Delivered mobile-friendly experiences for missionaries.',
     ],
     responsibilities: [
-      'Synthesized stakeholder and user input to align donation and sharing workflows with the needs of missionaries and supporters.',
       'Designed the complete UI and UX for the platform.',
       'Created the design system used across the product.',
       'Developed wireframes, high-fidelity mockups, and interactive prototypes.',
@@ -1308,7 +1419,6 @@ export const baseProjects = [
       {
         title: 'Responsibilities',
         items: [
-          'Synthesized stakeholder and user input to align donation and sharing workflows with the needs of missionaries and supporters.',
           'Designed the complete UI and UX for the platform.',
           'Created the design system used across the product.',
           'Developed wireframes, high-fidelity mockups, and interactive prototypes.',
@@ -1336,7 +1446,6 @@ export const baseProjects = [
           'Organized missionary stories, updates, and profile content into a clearer publishing model.',
           'Made the support journey feel connected to the mission story instead of like a detached form.',
           'Kept donation and sharing steps approachable for field users and less technical supporters.',
-          'Left room for the platform to scale as more missionaries, agencies, and supporters joined.',
         ],
       },
     ],
@@ -1399,7 +1508,7 @@ export const baseProjects = [
     cardSummary:
       'Work observation and line-balance tool for Lean design and implementation projects.',
     overview:
-      'Workrite is a Lean work-observation and line-balance tool for setup, capture, comparison, and reporting.',
+      'Workrite is a tool for Lean teams to run work-observation and line-balance studies, from project setup and capturing observations to comparing results and reporting.',
     websiteUrl: 'https://www.lean-logic.com/',
     problem:
       'Lean teams needed a repeatable way to run work-observation and line-balance studies without paper forms.',
@@ -1418,7 +1527,7 @@ export const baseProjects = [
       'Brought training and legacy materials into the product story without making the interface feel heavy.',
     ],
     responsibilities: [
-      'Mapped workflow input to Lean study requirements and on-the-floor usability.',
+      'Turned the Lean study method into a workflow that works on the shop floor.',
       'Led the UI/UX direction for the full Lean work-observation platform.',
     ],
     caseStudySections: [
@@ -1498,7 +1607,7 @@ export const baseProjects = [
     cardSummary:
       'Allowance app that helps kids and teens learn money habits through hands-on practice.',
     overview:
-      'Kidough is an allowance app for kids and teens that supports hands-on practice with money habits.',
+      'Kidough is an allowance app where kids and teens practice managing money and parents guide them. I designed it from concept to final interface.',
     websiteUrl: 'https://kidough.org/',
     problem:
       'Families wanted kids to learn money habits through practical experience without turning it into lectures.',
@@ -1517,9 +1626,7 @@ export const baseProjects = [
       'Unified both roles under a clear design system and shared learning flow.',
     ],
     responsibilities: [
-      'Aligned product input with the kid and parent experiences and the goals of financial education and family trust.',
       'Owned the overall UI and UX direction for the platform.',
-      'Designed the complete product experience from concept to final interface.',
       'Created the product design system.',
       'Designed user flows for both children and parents.',
       'Developed wireframes, high-fidelity mockups, and prototypes.',
@@ -1532,9 +1639,7 @@ export const baseProjects = [
       {
         title: 'Responsibilities',
         items: [
-          'Aligned product input with the kid and parent experiences and the goals of financial education and family trust.',
           'Owned the overall UI and UX direction for the platform.',
-          'Designed the complete product experience from concept to final interface.',
           'Created the product design system.',
           'Designed user flows for both children and parents.',
           'Developed wireframes, high-fidelity mockups, and prototypes.',
@@ -1552,7 +1657,6 @@ export const baseProjects = [
         title: 'Design Decisions',
         items: [
           'Simplified financial concepts into child-friendly interactions built around practice and responsibility.',
-          'Focused on strong visual clarity and intuitive navigation.',
           'Structured financial information so it worked for both children and parents and made learning progress easy to review.',
         ],
       },
@@ -1632,7 +1736,7 @@ export const baseProjects = [
     cardSummary:
       'Admin platform for large-scale photo management and logistics.',
     overview:
-      'MSP Photography supports large-scale photo management workflows across Australia. My work focused on improving the internal platform handling thousands of visual assets.',
+      'MSP Photography photographs schools, teams and events across Australia. I redesigned the internal admin platform its staff use to manage thousands of photos.',
     websiteUrl: 'https://www.msp.com.au/',
     problem:
       'Admins were sorting through large photo libraries across events, schools, and teams and needed faster access to specific items.',
@@ -1651,23 +1755,19 @@ export const baseProjects = [
       'Reduced visual clutter while maintaining core features.',
     ],
     responsibilities: [
-      'Aligned stakeholder input with photo-management workflows, admin needs, and operational constraints.',
       'Designed the UX and UI for the internal admin interface used to manage photos.',
       'Simplified workflows for organizing and managing image assets.',
       'Created high-fidelity UI mockups and prototypes.',
       'Worked with stakeholders to refine features and improve usability.',
-      'Iterated on designs based on product-team feedback.',
     ],
     caseStudySections: [
       {
         title: 'Responsibilities',
         items: [
-          'Aligned stakeholder input with photo-management workflows, admin needs, and operational constraints.',
           'Designed the UX and UI for the internal admin interface used to manage photos.',
           'Simplified workflows for organizing and managing image assets.',
           'Created high-fidelity UI mockups and prototypes.',
           'Worked with stakeholders to refine features and improve usability.',
-          'Iterated on designs based on product-team feedback.',
         ],
       },
       {
@@ -1694,7 +1794,7 @@ export const baseProjects = [
       },
     ],
     outcome:
-      'Admins could handle large photo libraries with less friction and noticeably better day-to-day efficiency.',
+      'Admins find and act on photos in large libraries with less digging.',
     gallery: [
       {
         src: '/assets/work/msp/Franchise - Photography.png',

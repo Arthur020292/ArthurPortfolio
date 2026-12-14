@@ -83,23 +83,25 @@ function Hero() {
   );
 }
 
-function ProjectCard({ featured = false, project }) {
+function ProjectCard({ featured = false, lead = false, project }) {
   const peekScreen = featured ? project.screens?.[1] : null;
 
   return (
     <li
       className={`reveal ${
-        featured
+        lead
+          ? 'col-span-6'
+          : featured
           ? 'col-span-3 max-[640px]:col-span-6'
           : 'col-span-2 max-[900px]:col-span-3 max-[560px]:col-span-6'
       }`}
     >
       <Link className="group block" to={getProjectPath(project.slug)}>
         <div className="crop-frame">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]">
+          <div className={`relative ${lead ? 'aspect-[2/1] max-[640px]:aspect-[3/2]' : 'aspect-[3/2]'} overflow-hidden rounded-xl border border-line bg-surface transition-shadow duration-500 group-hover:shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--fg)_45%,transparent)]`}>
             <SafeImage
               alt=""
-              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               fallbackLabel={project.name}
               src={project.cardImage}
             />
@@ -122,7 +124,7 @@ function ProjectCard({ featured = false, project }) {
         >
           <h3
             className={`font-heading font-bold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent ${
-              featured ? 'text-[1.35rem]' : 'text-[1.1rem]'
+              lead ? 'text-[1.6rem]' : featured ? 'text-[1.35rem]' : 'text-[1.1rem]'
             }`}
           >
             {project.name}
@@ -134,7 +136,7 @@ function ProjectCard({ featured = false, project }) {
         </p>
         <p
           className={`mt-2 leading-[1.6] text-muted ${
-            featured ? 'text-[0.95rem]' : 'line-clamp-2 text-[0.88rem]'
+            lead ? 'max-w-[40rem] text-[1rem]' : featured ? 'text-[0.95rem]' : 'line-clamp-2 text-[0.88rem]'
           }`}
         >
           {project.cardSummary}
@@ -157,8 +159,9 @@ function Work() {
         Work
       </SectionHeading>
       <ul className="mt-10 grid grid-cols-6 gap-x-8 gap-y-14">
-        {featuredProjects.map((project) => (
-          <ProjectCard featured key={project.slug} project={project} />
+        {/* The first featured project leads full width; the rest pair up below it. */}
+        {featuredProjects.map((project, index) => (
+          <ProjectCard featured key={project.slug} lead={index === 0} project={project} />
         ))}
         {moreProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />

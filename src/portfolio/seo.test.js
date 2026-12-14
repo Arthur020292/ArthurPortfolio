@@ -17,6 +17,7 @@ describe('portfolio seo helpers', () => {
       '/projects/mrioa/',
       '/projects/contractsrx/',
       '/projects/chromedia/',
+      '/projects/carereview/',
       '/projects/portlandpedalpower/',
       '/projects/chromedia-talent-intelligence/',
       '/projects/nlrp/',
