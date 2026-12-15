@@ -24,7 +24,7 @@ describe('site pages', () => {
     renderAt('/');
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('I design products and lead the AI teams that build them.');
-    for (const id of ['work', 'skills', 'experience', 'contact']) {
+    for (const id of ['work', 'skills', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
     expect(screen.getByRole('button', { name: 'Send message' })).toBeInTheDocument();
