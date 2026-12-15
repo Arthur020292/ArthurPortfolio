@@ -203,38 +203,6 @@ function Skills() {
   );
 }
 
-function Experience() {
-  return (
-    <section aria-labelledby="experience" className="pt-20">
-      <SectionHeading id="experience">
-        Work history
-      </SectionHeading>
-      <p className="mt-2 text-[0.95rem] leading-[1.75] text-muted">
-        A short summary. The full version is in my{' '}
-        <a className="text-link" href={PORTFOLIO_RESUME_PATH} rel="noreferrer" target="_blank">
-          resume
-        </a>
-        .
-      </p>
-      <ol className="mt-6 border-l border-line">
-        {aboutContent.experience.map((entry, index) => (
-          <li className="relative pb-8 pl-6 last:pb-0" key={entry.role}>
-            <span
-              aria-hidden="true"
-              className={`absolute top-1.5 -left-[5px] size-[9px] rounded-full border-2 border-bg ${
-                index === 0 ? 'bg-accent' : 'bg-subtle'
-              }`}
-            />
-            <h3 className="text-[0.98rem] font-semibold text-fg">{entry.role}</h3>
-            <p className="mt-0.5 text-[0.85rem] text-subtle">{entry.company}</p>
-            <p className="mt-2 text-[0.92rem] leading-[1.7] text-muted">{entry.body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section aria-labelledby="contact" className="pt-20">
@@ -255,7 +223,6 @@ export function HomePage() {
       <Work />
       <div className="container-site">
         <Skills />
-        <Experience />
         <Contact />
       </div>
     </>

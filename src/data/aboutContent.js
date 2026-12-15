@@ -37,23 +37,6 @@ export const aboutContent = {
   ctaBody:
     'I work with product teams and founders who need clear product thinking, strong UX and a way to ship with AI without losing quality.',
   ctaTitle: 'Have a product in mind?',
-  experience: [
-    {
-      body: 'Leading product design and AI-assisted delivery of internal platforms, including CATS and Switchboard: the product decisions, the process the AI developers work inside, quality sign-off and releases.',
-      company: 'Chromedia Far East',
-      role: 'Senior Product Designer',
-    },
-    {
-      body: 'Delivering work from UX strategy and interface design through frontend-ready implementation.',
-      company: 'Independent',
-      role: 'Freelance Product Designer',
-    },
-    {
-      body: 'Shaped my strength in internal tools, websites, and cross-functional product delivery.',
-      company: '55Knots, RFOX Labs, and digital marketing teams',
-      role: 'Earlier roles',
-    },
-  ],
   hero: {
     eyebrow: 'Arthur Baduyen · Senior Product Designer',
     title: 'I design products and lead the AI teams that build them.',
