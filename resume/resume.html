@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arthur Baduyen, Senior Product Designer</title>
+<meta name="author" content="Arthur Baduyen" />
+<meta name="description" content="Resume of Arthur Baduyen, Senior Product Designer who designs products and leads the AI teams that build them." />
+<!--
+  Source for public/arthur-baduyen-resume-2026.pdf.
+  Rebuild with: CHROME_PATH="/path/to/chrome" sh scripts/build-resume.sh
+-->
+<style>
+@font-face { font-family: "Sora"; font-weight: 400; font-display: block; src: url("../public/fonts/sora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 500; font-display: block; src: url("../public/fonts/sora-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 600; font-display: block; src: url("../public/fonts/sora-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: block; src: url("../public/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: block; src: url("../public/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --fg: #111827;
+  --muted: #5b6474;
+  --subtle: #9aa1ad;
+  --line: #e7e9ee;
+  --surface: #f6f7f9;
+  --accent: #0f766e;
+  --accent-2: #6366f1;
+  --heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.62;
+  color: var(--fg);
+  background: #fff;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 18mm 19mm 16mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* Ruler along the top edge, the same motif as the site hero. */
+.ruler {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5mm;
+  border-bottom: 0.5pt solid var(--line);
+  background:
+    repeating-linear-gradient(to right, #d5dae1 0 0.5pt, transparent 0.5pt 10mm),
+    repeating-linear-gradient(to right, #e7e9ee 0 0.5pt, transparent 0.5pt 2mm);
+  background-size: 100% 2.4mm, 100% 1.2mm;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+}
+
+.footer {
+  position: absolute;
+  left: 19mm;
+  right: 19mm;
+  bottom: 8mm;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 6.6pt;
+  color: var(--subtle);
+}
+
+/* Header */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+}
+.brand { display: flex; align-items: center; }
+.name {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 23pt;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+/* Logo mark as the first letter: cap height, sitting on the baseline. */
+.name-a { position: relative; display: inline-block; margin-right: 0.03em; }
+.name-a svg { display: inline-block; height: 0.7em; width: auto; vertical-align: baseline; }
+/* The hidden A ends exactly where "rthur" starts, so copied text has no gap. */
+.name-a .ghost { position: absolute; right: -0.03em; bottom: 0; color: transparent; }
+.contact {
+  text-align: right;
+  font-size: 7.6pt;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.contact a {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.8mm;
+  color: var(--fg);
+}
+.contact svg {
+  width: 2.9mm;
+  height: 2.9mm;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eyebrow {
+  margin-top: 13mm;
+  font-size: 7.2pt;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.headline {
+  margin-top: 2.4mm;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 23pt;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  max-width: 150mm;
+}
+.intro {
+  margin-top: 5mm;
+  max-width: 150mm;
+  font-size: 9pt;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.proof {
+  margin-top: 9mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.6pt solid var(--line);
+  border-bottom: 0.6pt solid var(--line);
+  padding: 5mm 0;
+}
+.proof div + div { padding-left: 5mm; }
+.proof strong {
+  display: block;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 1.1;
+}
+.proof span { font-size: 7.6pt; color: var(--muted); }
+
+/* Sections */
+section { margin-top: 13mm; }
+section.first { margin-top: 6mm; }
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 13pt;
+  line-height: 1;
+  margin-bottom: 6mm;
+}
+/* Project logos */
+.title-row { display: flex; align-items: center; gap: 2.2mm; }
+.title-row + .meta { margin-top: 1.8mm; }
+.plogo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 7mm;
+  height: 7mm;
+  padding: 0.7mm;
+  border: 0.6pt solid var(--line);
+  border-radius: 1.8mm;
+  background: #fff;
+}
+.plogo.wide { width: 15mm; padding: 0.5mm 0.9mm; }
+.plogo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Work entries */
+.entry {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  gap: 6mm;
+  padding: 5.5mm 0;
+  border-top: 0.6pt solid var(--line);
+  break-inside: avoid;
+}
+.entry:first-of-type { border-top: 0; padding-top: 0; }
+.entry h3 {
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 11pt;
+  line-height: 1.2;
+}
+.meta { margin-top: 0.8mm; font-size: 7.4pt; line-height: 1.5; color: var(--muted); }
+.meta .when { font-family: var(--mono); font-size: 6.8pt; color: var(--subtle); display: block; margin-top: 0.6mm; }
+.entry p { color: var(--fg); }
+.entry p + p { margin-top: 1mm; color: var(--muted); }
+.link {
+  display: inline-block;
+  margin-top: 1.2mm;
+  font-family: var(--mono);
+  font-size: 6.8pt;
+  color: var(--accent);
+}
+
+.stats { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2.6mm; }
+.stats span {
+  font-size: 7pt;
+  line-height: 1;
+  padding: 1.3mm 2mm;
+  border-radius: 1.4mm;
+  background: var(--surface);
+  color: var(--muted);
+}
+.stats b { font-weight: 600; color: var(--fg); }
+
+/* Experience */
+.role-title { font-family: var(--heading); font-weight: 700; font-size: 11pt; line-height: 1.2; }
+.role-org { color: var(--muted); }
+ul { list-style: none; }
+li { position: relative; padding-left: 4mm; }
+li + li { margin-top: 1.4mm; }
+li::before {
+  content: "";
+  position: absolute;
+  left: 0.6mm;
+  top: 0.62em;
+  width: 1.4mm;
+  height: 1.4mm;
+  border-radius: 0.3mm;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.skills h3, .side h3 {
+  font-size: 7.2pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.6mm;
+}
+.skills p { color: var(--muted); line-height: 1.75; }
+.tools { margin-top: 7mm; display: flex; flex-wrap: wrap; gap: 1.3mm; }
+.tools span {
+  font-family: var(--mono);
+  font-size: 6.6pt;
+  line-height: 1;
+  padding: 1.1mm 1.5mm;
+  border: 0.6pt solid var(--line);
+  border-radius: 1.4mm;
+  color: var(--fg);
+}
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.side .when { font-family: var(--mono); font-size: 6.8pt; color: var(--subtle); }
+.side .item + .item { margin-top: 5mm; }
+.side .item strong { font-weight: 600; }
+.side .item p { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page">
+  <div class="ruler" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <!-- The logo mark stands in for the A. A transparent A sits under it so the text still reads "Arthur Baduyen". -->
+      <div class="name"><span class="name-a"><svg viewBox="4 5 24 22" aria-hidden="true">
+        <path fill="#0F766E" d="M4 27 12.6 5h5.6L9.6 27H4Z"/>
+        <path fill="#6366F1" d="M28 27 19.4 5h-5.6l8.6 22H28Z"/>
+        <path fill="#294C76" d="M13.8 5h4.4L16 10.6 13.8 5Z"/>
+        <rect fill="#111827" x="11" y="18" width="10" height="4" rx="1"/>
+      </svg><span class="ghost">A</span></span>rthur Baduyen</div>
+    </div>
+    <div class="contact">
+      <!-- Icons: Lucide (ISC license), globe / mail / phone / linkedin. -->
+      <a href="https://arthurbaduyen.dev"><span>arthurbaduyen.dev</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></a>
+      <a href="mailto:hello@arthurbaduyen.dev"><span>hello@arthurbaduyen.dev</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      <a href="tel:+639153912132"><span>+63 915 391 2132</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arthurbaduyen"><span>linkedin.com/in/arthurbaduyen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </header>
+
+  <div class="eyebrow">Senior Product Designer</div>
+  <h1 class="headline">I design products and lead the AI teams that build them.</h1>
+  <p class="intro">
+    10+ years turning complex workflows into clear products for healthcare, internal tools and
+    operations. Most recently I led Switchboard, Chromedia’s service desk, owning the product
+    decisions, the process and every release.
+  </p>
+
+  <div class="proof">
+    <div><strong>10 weeks</strong><span>from first commit to production</span></div>
+    <div><strong>19</strong><span>CATS releases, August to October</span></div>
+    <div><strong>5</strong><span>products built with AI teams</span></div>
+  </div>
+
+  <section>
+    <h2>Selected work</h2>
+
+    <div class="entry">
+      <div>
+        <div class="title-row"><span class="plogo"><img src="logos/switchboard.svg" alt="Switchboard logo" /></span><h3>Switchboard</h3></div>
+        <div class="meta">Product Owner &amp; Technical Lead<span class="when">2026 · live in December</span></div>
+        <a class="link" href="https://arthurbaduyen.dev/projects/switchboard/">View case study ↗</a>
+      </div>
+      <div>
+        <p>Chromedia’s internal service desk, where admins build their own request types, forms and approvals. I took it from first commit to production in about 10 weeks, directing a team of AI coding agents.</p>
+        <div class="stats"><span><b>~2,600</b> commits</span><span><b>~7,600</b> backend tests</span><span><b>~530</b> end-to-end tests</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="title-row"><span class="plogo"><img src="logos/cats.png" alt="CATS logo" /></span><h3>CATS</h3></div>
+        <div class="meta">Product Owner &amp; Technical Lead<span class="when">June to October 2026</span></div>
+        <a class="link" href="https://arthurbaduyen.dev/projects/cats/">View case study ↗</a>
+      </div>
+      <div>
+        <p>Applicant tracking for recruiters and sales. I ran the AI-assisted team that built it and managed every release, with QA in front of production, until I handed it over.</p>
+        <div class="stats"><span><b>19</b> releases, Aug to Oct</span><span><b>135</b> decision records</span><span><b>211</b> API routes</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="title-row"><span class="plogo"><img src="logos/zip.svg" alt="ZIP logo" /></span><h3>ZIP</h3></div>
+        <div class="meta">Lead Product Designer &amp; AI-Assisted Builder<span class="when">2026 · about 3 months</span></div>
+        <a class="link" href="https://arthurbaduyen.dev/projects/zip/">View case study ↗</a>
+      </div>
+      <div>
+        <p>Healthcare operations platform connecting employers, members, care teams and pharmacies. It replaced a legacy system with two apps on one backend.</p>
+        <div class="stats"><span><b>8</b> user roles</span><span><b>10</b> CI checks per merge</span><span><b>193</b> test files</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer"><span>Arthur Baduyen · Senior Product Designer</span><span>1 / 3</span></div>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="first">
+    <div class="entry">
+      <div>
+        <div class="title-row"><span class="plogo"><img src="logos/carereview.png" alt="CareReview logo" /></span><h3>CareReview</h3></div>
+        <div class="meta">Project Lead &amp; Developer<span class="when">Launched September 2026</span></div>
+        <a class="link" href="https://arthurbaduyen.dev/projects/carereview/">View case study ↗</a>
+      </div>
+      <div>
+        <p>Website for an independent medical review company, with an in-page editor the client uses for their own copy. Launched in about 3 weeks.</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="title-row"><span class="plogo wide"><img src="logos/chromedia.svg" alt="Chromedia logo" /></span><h3>Chromedia</h3></div>
+        <div class="meta">Product Designer &amp; Technical Lead<span class="when">April to September 2026</span></div>
+        <a class="link" href="https://arthurbaduyen.dev/projects/chromedia/">View case study ↗</a>
+      </div>
+      <div>
+        <p>Chromedia’s rebuilt company site, with AI-generated retro-futurist art. I wrote the art direction and built the platform: editing on staging, a static, reviewed export on production.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div>
+        <div class="role-title">Chromedia Far East</div>
+        <div class="meta">Senior Product Designer<br />Joined as UI/UX Designer<span class="when">2016 to present</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Lead product design and delivery for client and internal products, from UX architecture to production release.</li>
+          <li>Run AI-assisted development teams as product owner, with tests first, decision records, CI checks and QA before production.</li>
+          <li>Designed platforms including Chronomedia (operations and payroll), Nester (real estate) and WorkRite (Lean studies).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="role-title">CommissionFactory</div>
+        <div class="meta">Senior UI/UX Designer<span class="when">Sep 2022 to Sep 2023</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Moved the design system from Adobe XD to Figma, removed unused elements and matched components to what was in production.</li>
+          <li>Introduced structured design sprints and set feature priorities with the CEO and project managers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="role-title">RFOX Labs</div>
+        <div class="meta">UI/UX Designer<span class="when">Feb 2022 to Jun 2022</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Redesigned interfaces for RFOX digital platforms with the marketing and development teams.</li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="role-title">International Marketing Group</div>
+        <div class="meta">Graphics Artist<span class="when">2015 to 2016</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Designed digital and marketing materials for web, social media and events.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer"><span>Arthur Baduyen · Senior Product Designer</span><span>2 / 3</span></div>
+</div>
+
+<!-- Page 3 -->
+<div class="page">
+  <div class="ruler" aria-hidden="true"></div>
+
+  <section class="first">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Product Design</h3>
+        <p>Product strategy<br />User experience design<br />Interaction design<br />Information architecture<br />Design systems<br />Rapid prototyping</p>
+      </div>
+      <div>
+        <h3>AI-Assisted Delivery</h3>
+        <p>Leading parallel AI agents<br />Process rules enforced in tooling<br />Tests first, from acceptance criteria<br />Architecture decision records<br />Release management and CI/CD<br />Quality and UX sign-off</p>
+      </div>
+      <div>
+        <h3>Frontend Implementation</h3>
+        <p>HTML, CSS and JavaScript<br />React and Next.js<br />Frontend-ready design<br />Prototyping in code<br />Implementation collaboration<br />Debugging and iteration</p>
+      </div>
+    </div>
+    <div class="tools">
+      <span>Figma</span><span>Framer</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>Git</span><span>Claude Code</span><span>GitLab CI/CD</span><span>Playwright</span><span>ChatGPT</span><span>Gemini</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="two side">
+      <div>
+        <h2>Training</h2>
+        <div class="item">
+          <strong>Anthropic Education</strong> <span class="when">2026</span>
+          <p>Introduction to Model Context Protocol · Building with the Claude API · AI Fluency: Framework &amp; Foundations · Claude 101</p>
+        </div>
+        <div class="item">
+          <strong>Google UX Design Specialization</strong> <span class="when">2021</span>
+          <p>Seven courses, from UX foundations and research to wireframes, high-fidelity prototypes in Figma and responsive web design.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <div class="item">
+          <strong>Master’s in Computer Science</strong> <span class="when">2012 to 2015</span>
+          <p>Ateneo de Zamboanga University (36 of 42 units)</p>
+        </div>
+        <div class="item">
+          <strong>BS Information Technology</strong> <span class="when">2008 to 2012</span>
+          <p>AMA Computer College</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer"><span>arthurbaduyen.dev</span><span>3 / 3</span></div>
+</div>
+
+</body>
+</html>
